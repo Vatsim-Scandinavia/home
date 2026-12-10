@@ -13,192 +13,40 @@ import {
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
 } from "./ui/Navigation-menu"
+import { communityLink, navigationSections, type NavigationSection } from "../data/navigation"
 
-type NavigationItem = {
-    title: string; href: string; description: string, external?: boolean
+const defaultGridClassName = "grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]"
+
+const gridClassNames: Partial<Record<NavigationSection["id"], string>> = {
+    "getting-started": "grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]",
 }
-type NavigationItems = Array<NavigationItem>;
-
-const gettingstarted: NavigationItems = [
-    {
-        title: "New to VATSIM",
-        href: "https://vatsim.net/docs/basics/getting-started",
-        description: "VATSIM 101",
-        external: true,
-    },
-    {
-        title: "Joining VATSCA",
-        href: "https://wiki.vatsim-scandinavia.org/books/getting-started-AVr/chapter/joining-vatsim-scandinavia",
-        description: "Transferring to Scandinavia",
-        external: true,
-    },
-    {
-        title: "ATC Training",
-        href: "https://cc.vatsim-scandinavia.org/",
-        description: "Apply to become a controller",
-        external: true,
-    },
-    {
-        title: "Pilot Training",
-        href: "https://wiki.vatsim-scandinavia.org/shelves/pilot-training",
-        description: "Information and applications",
-        external: true,
-    },
-]
-
-const components: NavigationItems = [
-    {
-        title: "Airports & Charts",
-        href: "https://wiki.vatsim-scandinavia.org/shelves/pilots",
-        description: "Our airports with charts and procedures",
-        external: true,
-    },
-    {
-        title: "Available Stands",
-        href: "https://stands.vatsim-scandinavia.org/",
-        description: "Live map for unoccupied stands",
-        external: true,
-    },
-    {
-        title: "Events",
-        href: "https://events.vatsim-scandinavia.org/",
-        description: "Overview of our upcoming events",
-        external: true,
-    },
-    {
-        title: "Event Booking",
-        href: "https://booking.vatsim-scandinavia.org/",
-        description: "Book slots for our larger events here",
-        external: true,
-    },
-]
-
-const controllers: NavigationItems = [
-    {
-        title: "Wiki",
-        href: "https://wiki.vatsim-scandinavia.org/",
-        description: "Documents and procedures",
-        external: true,
-    },
-    {
-        title: "Control Center",
-        href: "https://cc.vatsim-scandinavia.org/",
-        description: "Rosters, bookings and applications",
-        external: true,
-    },
-    {
-        title: "Training Department",
-        href: "https://wiki.vatsim-scandinavia.org/books/training-documents",
-        description: "FAQ and training-related policies",
-        external: true,
-    },
-    {
-        title: "Visiting Controllers",
-        href: "https://wiki.vatsim-scandinavia.org/books/training-documents/page/visiting-external-controllers",
-        description: "Information regarding visiting ratings",
-        external: true,
-    },
-]
-
-const about: NavigationItems = [
-    {
-        title: "Staff",
-        href: "/about/staff",
-        description: "Roles and contact information",
-    },
-    {
-        title: "Contact Us",
-        href: "/about/contact",
-        description: "Get in touch with us",
-    },
-    {
-        title: "Constitution & Policies",
-        href: "https://wiki.vatsim-scandinavia.org/shelves/vacc-documents",
-        description: "Privacy, graphical profile & more",
-        external: true,
-    },
-    {
-        title: "Donations",
-        href: "/about/donations",
-        description: "Help us keep VATSCA running!",
-    },
-]
 
 export default function Navigation() {
     return (
         <NavigationMenu className="z-20 flex items-center">
             <NavigationMenuList className="items-center text-xl">
+                {navigationSections.map((section) => (
+                    <NavigationMenuItem key={section.id}>
+                        <NavigationMenuTrigger>{section.title}</NavigationMenuTrigger>
+                        <NavigationMenuContent>
+                            <ul className={gridClassNames[section.id] ?? defaultGridClassName}>
+                                {section.items.map((item) => (
+                                    <ListItem
+                                        key={item.title}
+                                        title={item.title}
+                                        href={item.href}
+                                        external={item.external}
+                                    >
+                                        {item.description}
+                                    </ListItem>
+                                ))}
+                            </ul>
+                        </NavigationMenuContent>
+                    </NavigationMenuItem>
+                ))}
                 <NavigationMenuItem>
-                    <NavigationMenuTrigger>Getting Started</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                        <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                            {gettingstarted.map((component) => (
-                                <ListItem
-                                    key={component.title}
-                                    title={component.title}
-                                    href={component.href}
-                                    external={component.external}
-                                >
-                                    {component.description}
-                                </ListItem>
-                            ))}
-                        </ul>
-                    </NavigationMenuContent>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                    <NavigationMenuTrigger>Pilots</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                            {components.map((component) => (
-                                <ListItem
-                                    key={component.title}
-                                    title={component.title}
-                                    href={component.href}
-                                    external={component.external}
-                                >
-                                    {component.description}
-                                </ListItem>
-                            ))}
-                        </ul>
-                    </NavigationMenuContent>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                    <NavigationMenuTrigger>Controllers</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                            {controllers.map((component) => (
-                                <ListItem
-                                    key={component.title}
-                                    title={component.title}
-                                    href={component.href}
-                                    external={component.external}
-                                >
-                                    {component.description}
-                                </ListItem>
-                            ))}
-                        </ul>
-                    </NavigationMenuContent>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                    <NavigationMenuTrigger >About</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                            {about.map((component) => (
-                                <ListItem
-                                    key={component.title}
-                                    title={component.title}
-                                    href={component.href}
-                                    external={component.external}
-                                >
-                                    {component.description}
-                                </ListItem>
-                            ))}
-                        </ul>
-                    </NavigationMenuContent>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                    <NavigationMenuLink href="https://forum.vatsim-scandinavia.org" target="_blank" rel="noopener noreferrer" className={navigationMenuTriggerStyle()}>
-                        Community
+                    <NavigationMenuLink href={communityLink.href} target="_blank" rel="noopener noreferrer" className={navigationMenuTriggerStyle()}>
+                        {communityLink.title}
                     </NavigationMenuLink>
                 </NavigationMenuItem>
             </NavigationMenuList>

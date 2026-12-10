@@ -89,7 +89,7 @@ const controllers: NavigationItem[] = [
     },
     {
         title: "Visiting Controllers",
-        href: "https://wiki.vatsim-scandinavia.org/books/training-documents/page/transfer-and-visiting-policy-in-vatsim-scandinavia",
+        href: "https://wiki.vatsim-scandinavia.org/books/training-documents/page/visiting-external-controllers",
         description: "Information regarding visiting ratings",
         external: true,
     },

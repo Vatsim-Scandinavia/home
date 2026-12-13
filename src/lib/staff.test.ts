@@ -9,36 +9,35 @@ function held(title: string, extra: RawPosition = {}): RawPosition {
     const cid = nextCid++;
     return {
         title,
-        teams: [],
         rank: "member",
         holder: { cid, name: `Person ${cid}`, country: "SE", availability: "AVL" },
         ...extra,
     };
 }
 
-const vaccDirector = held("vACC Director", { teams: ["director"], rank: "director" });
+const vaccDirector = held("vACC Director", { team: "director", rank: "director" });
 const roster = (...positions: RawPosition[]) => staffRoster({ positions: [vaccDirector, ...positions] });
 
 describe("staffRoster", () => {
     it("shows the vACC Director on their own, not on the Board", () => {
-        const r = roster(held("Training Director", { teams: ["board"], rank: "director" }));
+        const r = roster(held("Training Director", { board: true, rank: "director" }));
         expect(r.director.title).toBe("vACC Director");
         expect(r.board.map((p) => p.title)).toEqual(["Training Director"]);
     });
 
     it("does not depend on file order to find the vACC Director", () => {
-        const fir = held("Director of Sweden FIR", { fir: "SE", teams: ["board"], rank: "director" });
+        const fir = held("Director of Sweden FIR", { fir: "SE", board: true, rank: "director" });
         const r = staffRoster({ positions: [fir, vaccDirector] });
         expect(r.director.title).toBe("vACC Director");
     });
 
     it("orders the Board with vACC-wide directors first, then FIR directors in FIR order", () => {
         const r = roster(
-            held("Director of Helsinki FIR", { fir: "FI", teams: ["board"], rank: "director" }),
-            held("Director of Copenhagen FIR", { fir: "DK", teams: ["board"], rank: "director" }),
-            held("Training Director", { teams: ["board"], rank: "director" }),
-            held("Director of Polaris FIR", { fir: "NO", teams: ["board"], rank: "director" }),
-            held("Tech Director", { teams: ["board", "tech"], rank: "director" }),
+            held("Director of Helsinki FIR", { fir: "FI", board: true, rank: "director" }),
+            held("Director of Copenhagen FIR", { fir: "DK", board: true, rank: "director" }),
+            held("Training Director", { board: true, rank: "director" }),
+            held("Director of Polaris FIR", { fir: "NO", board: true, rank: "director" }),
+            held("Tech Director", { team: "tech", board: true, rank: "director" }),
         );
         expect(r.board.map((p) => p.title)).toEqual([
             "Tech Director",
@@ -49,16 +48,41 @@ describe("staffRoster", () => {
         ]);
     });
 
-    it("lists a Position in every Team it names, and only those", () => {
+    it("shows a Position only in its home section, apart from a Board seat", () => {
         const r = roster(
-            held("Tech Director", { teams: ["board", "tech"], rank: "director" }),
-            held("Event Coordinator Finland", { fir: "FI", teams: ["event"] }),
+            held("Tech Director", { team: "tech", board: true, rank: "director" }),
+            held("Director of Helsinki FIR", { fir: "FI", board: true, rank: "director" }),
+            held("Event Coordinator Finland", { fir: "FI", team: "event" }),
+            held("Training Lead Finland", { fir: "FI", rank: "lead" }),
         );
+        expect(r.board.map((p) => p.title)).toEqual(["Tech Director", "Director of Helsinki FIR"]);
         expect(r.tech.map((p) => p.title)).toEqual(["Tech Director"]);
-        expect(r.board.map((p) => p.title)).toEqual(["Tech Director"]);
         expect(r.event.map((p) => p.title)).toEqual(["Event Coordinator Finland"]);
         expect(r.firs.map((g) => [g.fir.name, g.positions.map((p) => p.title)])).toEqual([
-            ["Finland", ["Event Coordinator Finland"]],
+            ["Finland", ["Director of Helsinki FIR", "Training Lead Finland"]],
+        ]);
+    });
+
+    it("gives each role its own email, so one person can be contacted per role", () => {
+        const event = held("Event Coordinator Sweden", { fir: "SE", team: "event", email: "event@example.org" });
+        const training = { ...held("Training Team Member Sweden", { fir: "SE", email: "training-sweden@example.org" }), holder: event.holder };
+        const r = roster(event, training);
+        expect(r.event.map((p) => p.email)).toEqual(["event@example.org"]);
+        expect(r.firs[0].positions.map((p) => p.email)).toEqual(["training-sweden@example.org"]);
+    });
+
+    it("orders the Event team by rank, then FIR", () => {
+        const r = roster(
+            held("Event Coordinator Iceland", { fir: "IS", team: "event" }),
+            held("Event Coordinator Denmark", { fir: "DK", team: "event" }),
+            held("Event Lead", { team: "event", rank: "lead" }),
+            held("Event Coordinator Norway", { fir: "NO", team: "event" }),
+        );
+        expect(r.event.map((p) => p.title)).toEqual([
+            "Event Lead",
+            "Event Coordinator Denmark",
+            "Event Coordinator Norway",
+            "Event Coordinator Iceland",
         ]);
     });
 
@@ -80,17 +104,16 @@ describe("staffRoster", () => {
     });
 
     it("keeps vacant Positions on the page", () => {
-        const r = roster({ title: "Event Coordinator Iceland", fir: "IS", teams: ["event"], rank: "member", holder: null });
-        expect(r.event[0].holder).toBeNull();
-        expect(r.firs[0].positions[0].title).toBe("Event Coordinator Iceland");
+        const r = roster({ title: "Deputy Director of Reykjavík CTA", fir: "IS", rank: "deputy", holder: null });
+        expect(r.firs[0].positions[0].holder).toBeNull();
     });
 
     describe("rejects data that breaks a rule", () => {
         it("no vACC Director", () => {
-            expect(() => staffRoster({ positions: [held("Tech Director", { teams: ["tech"] })] })).toThrow(/Exactly one/);
+            expect(() => staffRoster({ positions: [held("Tech Director", { team: "tech" })] })).toThrow(/Exactly one/);
         });
         it("two vACC Directors", () => {
-            expect(() => roster(held("Also vACC Director", { teams: ["director"] }))).toThrow(/Exactly one/);
+            expect(() => roster(held("Also vACC Director", { team: "director" }))).toThrow(/Exactly one/);
         });
         it("a Position shown nowhere", () => {
             expect(() => roster(held("Floating"))).toThrow(/not be shown anywhere/);
@@ -99,7 +122,10 @@ describe("staffRoster", () => {
             expect(() => roster(held("Director of Faroe", { fir: "FO" }))).toThrow(/fir/);
         });
         it("an unknown team", () => {
-            expect(() => roster(held("Trainer", { teams: ["training"] }))).toThrow(/teams/);
+            expect(() => roster(held("Trainer", { team: "training" }))).toThrow(/team/);
+        });
+        it("a leftover teams list", () => {
+            expect(() => roster(held("Old", { fir: "DK", teams: ["event"] }))).toThrow(/teams/);
         });
         it("a leftover old field", () => {
             expect(() => roster(held("Old", { fir: "DK", section: ["denmark"] }))).toThrow(/section/);
@@ -110,13 +136,13 @@ describe("staffRoster", () => {
 describe("titleFor", () => {
     it("gives the highest-ranked title a Staff member holds", () => {
         const deputy = held("Deputy Director of Reykjavík CTA", { fir: "IS", rank: "deputy" });
-        const director = { ...held("Director of Reykjavík CTA", { fir: "IS", teams: ["board"], rank: "director" }), holder: deputy.holder };
+        const director = { ...held("Director of Reykjavík CTA", { fir: "IS", board: true, rank: "director" }), holder: deputy.holder };
         expect(roster(deputy, director).titleFor((deputy.holder as { cid: number }).cid)).toBe("Director of Reykjavík CTA");
     });
 
     it("breaks rank ties by file order", () => {
         const first = held("Project & Community member", { fir: "DK" });
-        const second = { ...held("Tech Team Member", { teams: ["tech"] }), holder: first.holder };
+        const second = { ...held("Tech Team Member", { team: "tech" }), holder: first.holder };
         expect(roster(first, second).titleFor((first.holder as { cid: number }).cid)).toBe("Project & Community member");
     });
 

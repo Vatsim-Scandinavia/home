@@ -3,7 +3,7 @@
     {
       "title": "vACC Director",
       "email": "director@vatsim-scandinavia.org",
-      "teams": ["director"],
+      "team": "director",
       "rank": "director",
       "holder": {
         "cid": 1114532,
@@ -16,7 +16,7 @@
     {
       "title": "Training Director",
       "email": "training-director@vatsim-scandinavia.org",
-      "teams": ["board"],
+      "board": true,
       "rank": "director",
       "holder": {
         "cid": 937154,
@@ -29,7 +29,6 @@
       "title": "Training Team Member Sweden",
       "email": "training-sweden@vatsim-scandinavia.org",
       "fir": "SE",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1844802,
@@ -42,7 +41,6 @@
       "title": "Training Lead, Copenhagen FIR",
       "email": "training-denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 1602589,
@@ -55,7 +53,6 @@
       "title": "NavData Lead, Copenhagen FIR",
       "email": "denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 887089,
@@ -68,7 +65,6 @@
       "title": "NavData, Copenhagen FIR",
       "email": "denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1476793,
@@ -81,7 +77,6 @@
       "title": "NavData, Copenhagen FIR",
       "email": "denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1737749,
@@ -94,7 +89,6 @@
       "title": "Project & Community member, Copenhagen FIR",
       "email": "denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1581824,
@@ -107,7 +101,6 @@
       "title": "Training Lead Norway",
       "email": "training-norway@vatsim-scandinavia.org",
       "fir": "NO",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 1616021,
@@ -120,7 +113,6 @@
       "title": "Training Lead Finland",
       "email": "training-finland@vatsim-scandinavia.org",
       "fir": "FI",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 1339541,
@@ -134,7 +126,6 @@
       "title": "Training Lead Iceland",
       "email": "training-iceland@vatsim-scandinavia.org",
       "fir": "IS",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 1196137,
@@ -147,7 +138,6 @@
       "title": "Training Lead Sweden",
       "email": "training-sweden@vatsim-scandinavia.org",
       "fir": "SE",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 1584282,
@@ -161,7 +151,6 @@
       "title": "Training Member",
       "email": "training-denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1464625,
@@ -175,7 +164,6 @@
       "title": "Training Member",
       "email": "training-denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1449414,
@@ -188,7 +176,7 @@
       "title": "Event Coordinator Denmark",
       "email": "event@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": ["event"],
+      "team": "event",
       "rank": "member",
       "holder": {
         "cid": 1910597,
@@ -201,7 +189,7 @@
       "title": "Event Coordinator Denmark",
       "email": "event@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": ["event"],
+      "team": "event",
       "rank": "member",
       "holder": {
         "cid": 1657593,
@@ -214,7 +202,6 @@
       "title": "Deputy Director of Copenhagen FIR",
       "email": "denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": [],
       "rank": "deputy",
       "holder": {
         "cid": 1745220,
@@ -228,7 +215,6 @@
       "title": "Training Team Member Norway",
       "email": "training-norway@vatsim-scandinavia.org",
       "fir": "NO",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1646725,
@@ -240,7 +226,8 @@
     {
       "title": "Tech Director",
       "email": "tech@vatsim-scandinavia.org",
-      "teams": ["board","tech"],
+      "team": "tech",
+      "board": true,
       "rank": "director",
       "holder": {
         "cid": 1512667,
@@ -253,7 +240,7 @@
     {
       "title": "Deputy Tech Director",
       "email": "tech@vatsim-scandinavia.org",
-      "teams": ["tech"],
+      "team": "tech",
       "rank": "deputy",
       "holder": {
         "cid": 1538752,
@@ -266,7 +253,7 @@
     {
       "title": "Tech Team Member",
       "email": "tech@vatsim-scandinavia.org",
-      "teams": ["tech"],
+      "team": "tech",
       "rank": "member",
       "holder": {
         "cid": 1419105,
@@ -278,7 +265,7 @@
     {
       "title": "Tech Team Member",
       "email": "tech@vatsim-scandinavia.org",
-      "teams": ["tech"],
+      "team": "tech",
       "rank": "member",
       "holder": {
         "cid": 1401513,
@@ -290,7 +277,7 @@
     {
       "title": "Tech Team Member",
       "email": "tech@vatsim-scandinavia.org",
-      "teams": ["tech"],
+      "team": "tech",
       "rank": "member",
       "holder": {
         "cid": 1425746,
@@ -302,7 +289,7 @@
     {
       "title": "Data Protection Officer",
       "email": "dpo@vatsim-scandinavia.org",
-      "teams": ["tech"],
+      "team": "tech",
       "rank": "member",
       "holder": {
         "cid": 1203470,
@@ -314,7 +301,7 @@
     {
       "title": "Tech Team Member",
       "email": "tech@vatsim-scandinavia.org",
-      "teams": ["tech"],
+      "team": "tech",
       "rank": "member",
       "holder": {
         "cid": 1581824,
@@ -327,7 +314,7 @@
       "title": "Director of Copenhagen FIR",
       "email": "denmark@vatsim-scandinavia.org",
       "fir": "DK",
-      "teams": ["board"],
+      "board": true,
       "rank": "director",
       "holder": {
         "cid": 1226374,
@@ -341,7 +328,7 @@
       "title": "Director of Polaris FIR",
       "email": "norway@vatsim-scandinavia.org",
       "fir": "NO",
-      "teams": ["board"],
+      "board": true,
       "rank": "director",
       "holder": {
         "cid": 1339353,
@@ -354,7 +341,6 @@
       "title": "Deputy Director of Polaris FIR",
       "email": "norway@vatsim-scandinavia.org",
       "fir": "NO",
-      "teams": [],
       "rank": "deputy",
       "holder": {
         "cid": 1559031,
@@ -367,7 +353,6 @@
       "title": "Community Lead",
       "email": "norway@vatsim-scandinavia.org",
       "fir": "NO",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 1587880,
@@ -380,7 +365,7 @@
       "title": "Event & Community Assistant, Norway",
       "email": "norway@vatsim-scandinavia.org",
       "fir": "NO",
-      "teams": ["event"],
+      "team": "event",
       "rank": "member",
       "holder": {
         "cid": 1891257,
@@ -393,7 +378,7 @@
       "title": "Director of Sweden FIR",
       "email": "sweden@vatsim-scandinavia.org",
       "fir": "SE",
-      "teams": ["board"],
+      "board": true,
       "rank": "director",
       "holder": {
         "cid": 811805,
@@ -406,7 +391,6 @@
       "title": "Deputy Director of Sweden FIR",
       "email": "sweden@vatsim-scandinavia.org",
       "fir": "SE",
-      "teams": [],
       "rank": "deputy",
       "holder": {
         "cid": 1157125,
@@ -420,7 +404,7 @@
       "title": "Director of Helsinki FIR",
       "email": "finland@vatsim-scandinavia.org",
       "fir": "FI",
-      "teams": ["board"],
+      "board": true,
       "rank": "director",
       "holder": {
         "cid": 1495200,
@@ -433,7 +417,6 @@
       "title": "Community Lead",
       "email": "finland@vatsim-scandinavia.org",
       "fir": "FI",
-      "teams": [],
       "rank": "lead",
       "holder": {
         "cid": 1783290,
@@ -446,7 +429,7 @@
       "title": "Director of Reykjavík CTA",
       "email": "iceland@vatsim-scandinavia.org",
       "fir": "IS",
-      "teams": ["board"],
+      "board": true,
       "rank": "director",
       "holder": {
         "cid": 1317411,
@@ -459,20 +442,14 @@
       "title": "Deputy Director of Reykjavík CTA",
       "email": "iceland@vatsim-scandinavia.org",
       "fir": "IS",
-      "teams": [],
       "rank": "deputy",
-      "holder": {
-        "cid": 1317411,
-        "name": "Mickey Champion",
-        "country": "IS",
-        "availability": "AVL"
-      }
+      "holder": null
     },
     {
-      "title": "Event Coordinator & Training Member Norway",
+      "title": "Event Coordinator Norway",
       "email": "event@vatsim-scandinavia.org",
       "fir": "NO",
-      "teams": ["event"],
+      "team": "event",
       "rank": "member",
       "holder": {
         "cid": 1462126,
@@ -483,10 +460,35 @@
       }
     },
     {
-      "title": "Event Coordinator & Training Member Sweden",
+      "title": "Training Team Member Norway",
+      "email": "training-norway@vatsim-scandinavia.org",
+      "fir": "NO",
+      "rank": "member",
+      "holder": {
+        "cid": 1462126,
+        "name": "Ask Erikstad",
+        "country": "NO",
+        "avatar": "/img/staff/aerikstad.jpg",
+        "availability": "AVL"
+      }
+    },
+    {
+      "title": "Event Coordinator Sweden",
       "email": "event@vatsim-scandinavia.org",
       "fir": "SE",
-      "teams": ["event"],
+      "team": "event",
+      "rank": "member",
+      "holder": {
+        "cid": 1757074,
+        "name": "William Kassmo",
+        "country": "SE",
+        "availability": "AVL"
+      }
+    },
+    {
+      "title": "Training Team Member Sweden",
+      "email": "training-sweden@vatsim-scandinavia.org",
+      "fir": "SE",
       "rank": "member",
       "holder": {
         "cid": 1757074,
@@ -499,7 +501,7 @@
       "title": "Event Coordinator Finland",
       "email": "event@vatsim-scandinavia.org",
       "fir": "FI",
-      "teams": ["event"],
+      "team": "event",
       "rank": "member",
       "holder": {
         "cid": 1458761,
@@ -512,7 +514,7 @@
       "title": "Event Coordinator Iceland",
       "email": "event@vatsim-scandinavia.org",
       "fir": "IS",
-      "teams": ["event"],
+      "team": "event",
       "rank": "member",
       "holder": {
         "cid": 1441307,
@@ -525,7 +527,7 @@
       "title": "Event Assistant Iceland",
       "email": "event@vatsim-scandinavia.org",
       "fir": "IS",
-      "teams": ["event"],
+      "team": "event",
       "rank": "member",
       "holder": {
         "cid": 1814379,
@@ -538,7 +540,6 @@
       "title": "Community Team, Reykjavík CTA",
       "email": "iceland@vatsim-scandinavia.org",
       "fir": "IS",
-      "teams": [],
       "rank": "member",
       "holder": {
         "cid": 1764226,

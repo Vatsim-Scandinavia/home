@@ -16,7 +16,7 @@ _Avoid_: member (when a Position is meant)
 A Position with no Staff member holding it.
 
 **Rank**:
-A Position's seniority within its Teams: director, deputy, lead or member.
+A Position's seniority within its Team: director, deputy, lead or member.
 _Avoid_: level, order
 
 **vACC Director**:
@@ -24,8 +24,12 @@ The single Position heading the whole vACC, shown apart from the Board.
 _Avoid_: Director (unqualified, since every FIR also has a Director)
 
 **Team**:
-A named group of Positions shown together, such as the Board, the Tech team, the Event team, or an FIR's team. A Position may belong to several Teams, but only those it is explicitly listed in.
+A named group of Positions shown together: the Tech team, the Event team, or an FIR's team. Each Position belongs to exactly one Team and covers exactly one role.
 _Avoid_: section, department
+
+**Board seat**:
+A Position that also sits on the Board of Directors, such as an FIR's Director. The Board is made of Board seats, not a Team of its own.
+_Avoid_: board member
 
 **FIR**:
 One of the five regions VATSCA covers: Copenhagen FIR, Polaris FIR, Sweden FIR, Helsinki FIR and Reykjavík CTA. Reykjavík CTA counts as an FIR here. Each is shown with its country's name and flag.

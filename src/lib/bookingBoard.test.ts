@@ -126,6 +126,11 @@ describe("matching Sessions to Bookings", () => {
 });
 
 describe("Days", () => {
+    it("runs in a timezone where local and UTC days differ", () => {
+        // Pinned in vitest.config.ts, so the UTC Day tests below fail if grouping uses local time.
+        expect(new Date("2026-12-13T23:30:00Z").getDate()).toBe(14);
+    });
+
     it("groups Scheduled entries by UTC Day", () => {
         const result = board({
             bookings: [
@@ -218,6 +223,21 @@ describe("filters", () => {
 });
 
 describe("malformed data", () => {
+    it("skips entries without a callsign or frequency", () => {
+        const result = board({
+            positions: [...positions, { frequency: "118.105" } as Position],
+            bookings: [{ ...booking("X", "2026-12-13 18:00:00", "2026-12-13 20:00:00"), callsign: undefined as unknown as string }],
+            sessions: [
+                { frequency: "118.105", logon_time: "2026-12-13T13:00:00Z" } as Session,
+                { callsign: "ESSA_TWR", logon_time: "2026-12-13T13:00:00Z" } as Session,
+                session("EKCH_TWR", "118.105", "2026-12-13T13:00:00Z"),
+            ],
+        });
+
+        expect(result.online.map(e => e.callsign)).toEqual(["EKCH_TWR"]);
+        expect(result.days).toEqual([]);
+    });
+
     it("skips Bookings with a missing or unparseable time", () => {
         const result = board({
             bookings: [

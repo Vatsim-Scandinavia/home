@@ -97,6 +97,8 @@ function parseUtc(timestamp: unknown): Date {
 
 const isValid = (date: Date) => !Number.isNaN(date.getTime());
 
+const hasText = (value: unknown): value is string => typeof value === "string" && value.length > 0;
+
 const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
 const typesOf = (booking: Booking): BookingType[] => BOOKING_TYPES.filter(type => booking[type] === 1);
@@ -118,7 +120,9 @@ export function buildBookingBoard({ bookings, sessions, positions, now, filters 
     if (bookings === null) unavailable.push("bookings");
     if (sessions === null || positions === null) unavailable.push("sessions");
 
+    const knownPositions = (positions ?? []).filter(p => hasText(p.callsign) && hasText(p.frequency));
     const live = (bookings ?? [])
+        .filter(booking => hasText(booking.callsign))
         .map(booking => ({ booking, start: parseUtc(booking.time_start), end: parseUtc(booking.time_end) }))
         .filter(({ start, end }) => isValid(start) && isValid(end) && end > now);
 
@@ -126,11 +130,12 @@ export function buildBookingBoard({ bookings, sessions, positions, now, filters 
     const online: OnlineEntry[] = [];
     const matched = new Set<Booking>();
     const earliestFirst = (positions ? sessions ?? [] : [])
+        .filter(session => hasText(session.callsign) && hasText(session.frequency))
         .map(session => ({ session, logon: parseUtc(session.logon_time) }))
         .filter(({ logon }) => isValid(logon))
         .sort((a, b) => a.logon.getTime() - b.logon.getTime());
     for (const { session } of earliestFirst) {
-        const position = resolvePosition(session, positions!);
+        const position = resolvePosition(session, knownPositions);
         if (!position || online.some(e => e.callsign === position.callsign)) continue;
 
         const current = live.find(({ booking, start, end }) =>

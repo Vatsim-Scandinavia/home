@@ -16,7 +16,7 @@ interface BookingComponentProps {
 
 const UNAVAILABLE_MESSAGES: Record<BoardSource, string> = {
     bookings: "Bookings could not be loaded from Control Center right now.",
-    sessions: "Live controllers could not be loaded from VATSIM right now.",
+    sessions: "Live controllers could not be loaded right now.",
 };
 
 const isBookingType = (type: string): type is BookingType => (BOOKING_TYPES as readonly string[]).includes(type);

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { buildBookingBoard, type BoardFilters, type Booking, type BookingBoard, type Position, type Session } from "../lib/bookingBoard";
 
 const REFRESH_INTERVAL = 60000;
+/** Well under REFRESH_INTERVAL, so a hung request fails before the next refresh starts. */
+const FETCH_TIMEOUT = 15000;
 
 const BOOKINGS_URL = "https://cc.vatsim-scandinavia.org/api/bookings";
 const POSITIONS_URL = "https://cc.vatsim-scandinavia.org/api/positions";
@@ -33,12 +35,21 @@ interface Sources {
     positions: Position[] | null;
 }
 
-async function fetchList<T>(url: string, pick: (json: any) => T[]): Promise<T[] | null> {
+async function fetchList<T>(url: string, pick: (json: any) => unknown): Promise<T[] | null> {
     try {
-        const response = await fetch(url);
-        if (!response.ok) return null;
-        return pick(await response.json()) ?? null;
-    } catch {
+        const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
+        if (!response.ok) {
+            console.warn(`Booking board: ${url} responded ${response.status}`);
+            return null;
+        }
+        const list = pick(await response.json());
+        if (!Array.isArray(list)) {
+            console.warn(`Booking board: ${url} did not return a list`);
+            return null;
+        }
+        return list as T[];
+    } catch (error) {
+        console.warn(`Booking board: ${url} failed`, error);
         return null;
     }
 }
@@ -67,11 +78,12 @@ export default function useBookingBoard(filters: BoardFilters): { board: Booking
                 positionsLoaded.current ? Promise.resolve(null) : fetchPositions(),
             ]);
             if (!isMounted) return;
-            if (positions) positionsLoaded.current = true;
+            // An empty list is no use for resolving Sessions: keep retrying until Positions arrive.
+            if (positions?.length) positionsLoaded.current = true;
             setSources(previous => ({
                 bookings: nextSource(previous?.bookings, bookings),
                 sessions: nextSource(previous?.sessions, sessions),
-                positions: positions ?? previous?.positions ?? null,
+                positions: positions?.length ? positions : previous?.positions ?? null,
             }));
         };
 

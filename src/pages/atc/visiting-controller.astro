@@ -23,58 +23,59 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     <section class="booking-board guide-section" aria-labelledby="requirements-title">
       <h2 id="requirements-title">Requirements</h2>
       <dl>
-        <dt>Rating</dt><dd>S3 or higher.</dd>
-        <dt>Experience</dt><dd>At least 50 hours of ATC in your home vACC after the check for your current rating.</dd>
-        <dt>Current</dt><dd>Your home vACC thinks of you as a current controller.</dd>
-        <dt>Active</dt><dd>At least 5 hours of ATC in the last 6 months.</dd>
-        <dt>Good standing</dt><dd>No disciplinary action on VATSIM in the last 12 months.</dd>
-        <dt>Other training</dt><dd>You do not wait for training, and you are not in training, in a different place.</dd>
+        <dt>Rating</dt><dd>You hold an S3 rating or higher.</dd>
+        <dt>Experience</dt><dd>You have provided at least 50 hours of ATC in your home vACC since you passed the check for your current rating.</dd>
+        <dt>Current</dt><dd>You are a current controller in your home vACC.</dd>
+        <dt>Active</dt><dd>You have provided at least 5 hours of ATC in the last 6 months.</dd>
+        <dt>Good standing</dt><dd>You are in good standing with VATSIM, with no disciplinary issues in the last 12 months.</dd>
+        <dt>Other training</dt><dd>You are not waiting for, or taking, training in another vACC or FIR.</dd>
       </dl>
-      <p>These rules come from the global VATSIM Transfer and Visiting Controllers Policy.</p>
+      <p>Our policy is based on the global VATSIM Transfer and Visiting Controllers Policy.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="apply-title">
       <h2 id="apply-title">How to apply</h2>
       <ol>
-        <li>Send a visiting request to <a href={services.vateud} {...ext}>VATEUD</a>.</li>
-        <li>When VATEUD accepts your request, contact our Training Department through our <a href="/about/contact/">contact page</a>. Include the data in the list below.</li>
-        <li>We speak to your home vACC. When we approve your request, we register you for training in Control Center.</li>
+        <li><strong>Apply to VATEUD.</strong> Send your visiting request through <a href={services.vateud} {...ext}>VATEUD</a>.</li>
+        <li><strong>Contact us.</strong> When VATEUD accepts your request, please contact our Training Department through our <a href="/about/contact/">contact page</a>. Include the information in the list below.</li>
+        <li><strong>Wait for approval.</strong> We check that you meet the requirements and ask your home vACC for a reference. When we approve your application, we register a training request for you in Control Center.</li>
       </ol>
-      <h3>Data for your email</h3>
+      <h3>What to include</h3>
       <ul>
         <li>Your full name and VATSIM CID.</li>
-        <li>Why you want to control here.</li>
-        <li>How many hours you will control each month.</li>
-        <li>Your home vACC, and the contact data for its Director and Training Director.</li>
+        <li>Why you want to control here, and how you will provide a good service to pilots after your training.</li>
+        <li>How many hours each month you expect to control here.</li>
+        <li>Your home vACC, with contact details for its Director and Training Director.</li>
         <li>The one FIR that you want to visit.</li>
       </ul>
+      <p>We recommend that you read about each FIR before you select one:</p>
       <ul class="guide-country-list">{countries.map((c) => <li><a href={`/${c.slug}/`}>{c.name} →</a></li>)}</ul>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="training-title">
       <h2 id="training-title">Training</h2>
       <ul>
-        <li>You start on a tower position that has no restrictions.</li>
-        <li>Control regularly to show your interest. Then your training continues.</li>
-        <li>After 10 hours on positions with no restrictions, you can request Tier 1 and Tier 2 training.</li>
-        <li>We train our home controllers first. Thus you can wait a long time.</li>
+        <li>Your training starts with familiarisation at an unrestricted tower position.</li>
+        <li>When you have shown genuine interest, for example by controlling regularly, your training continues.</li>
+        <li>After at least 10 hours of ATC on unrestricted positions in the FIR that you visit, you can request Tier 1 and Tier 2 training.</li>
+        <li>Training for our home controllers has priority, so the wait for visiting training can be long.</li>
       </ul>
-      <p>Did you leave VATSIM Scandinavia less than 3 months ago? Then you can visit the FIR that you left. You do not need more training.</p>
+      <p>If you transferred out of VATSIM Scandinavia and apply within 3 months, you can visit the FIR that you left without more training.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="active-title">
       <h2 id="active-title">Stay active</h2>
-      <p>Control at least 5 hours in VATSIM Scandinavia in each 6-month period. If you do not, you become inactive. The first time this occurs, you can request refresh training. Request it within 6 months.</p>
+      <p>To stay active, please provide at least 5 hours of ATC in VATSIM Scandinavia in each rolling 6-month period. If you become inactive for the first time, you can request refresh training within 6 months, as long as you are still current in your home vACC.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="other-title">
       <h2 id="other-title">Other cases</h2>
       <ul>
-        <li>You are a home controller here and want to control in a different country of ours: read <a href={wiki.visitingHome} {...ext}>Visiting Home Controllers</a>.</li>
-        <li>You want to move to Scandinavia permanently: read the <a href={wiki.transfer} {...ext}>transfer policy</a>.</li>
-        <li>You are not a controller yet: read <a href="/atc/become-a-controller/">how to become a controller</a>.</li>
+        <li>If you are already a home controller with us and want to control in another of our countries, see <a href={wiki.visitingHome} {...ext}>Visiting Home Controllers</a>.</li>
+        <li>If you want to move to Scandinavia permanently, see the <a href={wiki.transfer} {...ext}>transfer policy</a>.</li>
+        <li>If you are not a controller yet, see <a href="/atc/become-a-controller/">how to become a controller</a>.</li>
       </ul>
-      <p>All the rules are in the <a href={wiki.visitingExternal} {...ext}>Visiting External Controllers policy</a>.</p>
+      <p>You can find all the rules in the <a href={wiki.visitingExternal} {...ext}>Visiting External Controllers policy</a>.</p>
     </section>
   </main>
 </Layout>

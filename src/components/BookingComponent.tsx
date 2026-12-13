@@ -2,8 +2,8 @@ import React from "react";
 import moment from "moment";
 import { ArrowUpRight } from "lucide-react";
 import { formatAsZulu } from "../utils/BookingHelper";
-import useBookingData from "@/hooks/useBookingData";
-import type { MergedBooking } from "@/interfaces/Booking";
+import useBookingBoard from "@/hooks/useBookingBoard";
+import { BOOKING_TYPES, type BoardEntry, type BoardSource, type BookingType } from "@/lib/bookingBoard";
 import "./booking-board.css";
 
 interface BookingComponentProps {
@@ -14,36 +14,40 @@ interface BookingComponentProps {
     headerAction?: React.ReactNode;
 }
 
+const UNAVAILABLE_MESSAGES: Record<BoardSource, string> = {
+    bookings: "Bookings could not be loaded from Control Center right now.",
+    sessions: "Live controllers could not be loaded right now.",
+};
+
+const isBookingType = (type: string): type is BookingType => (BOOKING_TYPES as readonly string[]).includes(type);
+
 export default function BookingComponent({ selectedPrefixes = [], selectedPositions = [], selectedEventTypes = [], headerAction }: BookingComponentProps) {
-    const { bookingData, isLoading, error } = useBookingData();
-    const matchesFilters = (booking: MergedBooking) => {
-        const callsign = booking.callsign.toUpperCase();
-        return (!selectedPrefixes.length || selectedPrefixes.some(prefix => callsign.startsWith(prefix)))
-            && (!selectedPositions.length || selectedPositions.some(position => callsign.includes(`_${position}`)))
-            && (!selectedEventTypes.length || selectedEventTypes.some(type => booking[type as 'training' | 'event' | 'exam'] === 1));
+    const { board, isLoading } = useBookingBoard({
+        prefixes: selectedPrefixes,
+        positions: selectedPositions,
+        types: selectedEventTypes.filter(isBookingType),
+    });
+    const row = (entry: BoardEntry, key: string) => {
+        const online = entry.kind === "online";
+        const has = (type: BookingType) => entry.types.includes(type);
+        return (
+            <tr key={key}>
+                <th scope="row">{entry.callsign}</th>
+                <td><div className="booking-status-list">
+                    {online && (has("training") ?
+                        <span className="booking-status-swap" tabIndex={0} role="img" aria-label="Online, training">
+                            <span className="booking-badge booking-online" aria-hidden="true">Online</span>
+                            <span className="booking-badge booking-training" aria-hidden="true">Training</span>
+                        </span> : <span className="booking-badge booking-online">Online</span>)}
+                    {!online && has("training") && <span className="booking-badge booking-training">Training</span>}
+                    {has("event") && <span className="booking-badge booking-event">Event</span>}
+                    {has("exam") && <span className="booking-badge booking-exam">Exam</span>}
+                    {!online && !entry.types.length && <span className="booking-badge">Booked</span>}
+                </div></td>
+                <td>{online ? `Since ${formatAsZulu(entry.logonTime)}` : `${formatAsZulu(entry.start)}–${formatAsZulu(entry.end)}`}</td>
+            </tr>
+        );
     };
-    const isFiltered = selectedPrefixes.length + selectedPositions.length + selectedEventTypes.length > 0;
-    const dates = Object.values(bookingData ?? {});
-    const online = dates.flatMap(date => date.data).filter(booking => booking.logon_time && matchesFilters(booking));
-    const scheduled = dates.map(date => ({ ...date, data: date.data.filter(booking => !booking.logon_time && matchesFilters(booking)) })).filter(date => date.data.length);
-    const row = (booking: MergedBooking, key: string) => (
-        <tr key={key}>
-            <th scope="row">{booking.callsign}</th>
-            <td><div className="booking-status-list">
-                {booking.logon_time && (booking.training === 1 ?
-                    <span className="booking-status-swap" tabIndex={0} role="img" aria-label="Online, training">
-                        <span className="booking-badge booking-online" aria-hidden="true">Online</span>
-                        <span className="booking-badge booking-training" aria-hidden="true">Training</span>
-                    </span> : <span className="booking-badge booking-online">Online</span>)}
-                {!booking.logon_time && booking.training === 1 && <span className="booking-badge booking-training">Training</span>}
-                {booking.event === 1 && <span className="booking-badge booking-event">Event</span>}
-                {booking.exam === 1 && <span className="booking-badge booking-exam">Exam</span>}
-                {!booking.logon_time && !booking.training && !booking.event && !booking.exam && <span className="booking-badge">Booked</span>}
-            </div></td>
-            <td>{booking.logon_time ? `Since ${formatAsZulu(booking.logon_time)}` :
-                [booking.time_start, booking.time_end].filter(Boolean).map(time => formatAsZulu(time!)).join('–')}</td>
-        </tr>
-    );
 
     return (
         <section className="booking-board" aria-labelledby="live-atc-title">
@@ -54,18 +58,18 @@ export default function BookingComponent({ selectedPrefixes = [], selectedPositi
             <div className="booking-table-scroll" tabIndex={0} role="region" aria-label="Live controllers and scheduled bookings" aria-busy={isLoading}>
                 <table>
                     <tbody>
-                        {isLoading && !error ? <tr><td colSpan={3} className="booking-message">Checking the Scandinavian skies…</td></tr> : <>
-                            {error && <tr><td colSpan={3} className="booking-message">{error}</td></tr>}
-                            {online.length > 0 && <>
+                        {isLoading || !board ? <tr><td colSpan={3} className="booking-message">Checking the Scandinavian skies…</td></tr> : <>
+                            {board.unavailable.map(source => <tr key={`unavailable-${source}`}><td colSpan={3} className="booking-message">{UNAVAILABLE_MESSAGES[source]}</td></tr>)}
+                            {board.online.length > 0 && <>
                                 <tr className="booking-date"><th colSpan={3}>Online now</th></tr>
-                                {online.map((booking, index) => row(booking, `online-${booking.callsign}-${index}`))}
+                                {board.online.map(entry => row(entry, `online-${entry.callsign}`))}
                             </>}
-                            {scheduled.map(date => <React.Fragment key={date.date}>
-                                <tr className="booking-date"><th colSpan={3}>{moment.utc(date.date).format('dddd D MMMM')}</th></tr>
-                                {date.data.map((booking, index) => row(booking, `${date.date}-${booking.callsign}-${index}`))}
+                            {board.days.map(({ day, entries }) => <React.Fragment key={day}>
+                                <tr className="booking-date"><th colSpan={3}>{moment.utc(day).format('dddd D MMMM')}</th></tr>
+                                {entries.map((entry, index) => row(entry, `${day}-${entry.callsign}-${index}`))}
                             </React.Fragment>)}
-                            {!error && !online.length && !scheduled.length && <tr><td colSpan={3} className="booking-message">
-                                {isFiltered ? 'No controllers or bookings match your filters.' : 'No controllers online or upcoming bookings. Check back soon or view all bookings below.'}
+                            {board.empty && <tr><td colSpan={3} className="booking-message">
+                                {board.empty === "filtered" ? 'No controllers or bookings match your filters.' : 'No controllers online or upcoming bookings. Check back soon or view all bookings below.'}
                             </td></tr>}
                         </>}
                     </tbody>

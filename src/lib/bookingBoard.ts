@@ -1,6 +1,6 @@
 /**
  * The Booking board: live and upcoming Scandinavian ATC, built from
- * Control Center Bookings and Positions and VATSIM Sessions.
+ * Control Center Bookings and ATC positions and VATSIM Sessions.
  * Vocabulary: see GLOSSARY.md.
  */
 
@@ -22,8 +22,8 @@ export interface Session {
     logon_time: string;
 }
 
-/** A station Control Center knows about. */
-export interface Position {
+/** An ATC position: a controller station Control Center knows about. */
+export interface AtcPosition {
     callsign: string;
     frequency: string;
 }
@@ -34,7 +34,7 @@ export type BookingType = (typeof BOOKING_TYPES)[number];
 export interface BoardFilters {
     /** ICAO prefixes, e.g. "EK". */
     prefixes: string[];
-    /** Position types, e.g. "TWR". */
+    /** ATC position types, e.g. "TWR". */
     positions: string[];
     types: BookingType[];
 }
@@ -69,7 +69,7 @@ export interface BoardInput {
     /** null: the source could not be loaded. */
     bookings: Booking[] | null;
     sessions: Session[] | null;
-    positions: Position[] | null;
+    positions: AtcPosition[] | null;
     now: Date;
     filters: BoardFilters;
 }
@@ -103,7 +103,7 @@ const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
 const typesOf = (booking: Booking): BookingType[] => BOOKING_TYPES.filter(type => booking[type] === 1);
 
-function resolvePosition(session: Session, positions: Position[]): Position | undefined {
+function resolveAtcPosition(session: Session, positions: AtcPosition[]): AtcPosition | undefined {
     const icao = session.callsign.slice(0, 4);
     return positions.find(p => p.frequency === session.frequency && p.callsign.slice(0, 4) === icao);
 }
@@ -126,7 +126,7 @@ export function buildBookingBoard({ bookings, sessions, positions, now, filters 
         .map(booking => ({ booking, start: parseUtc(booking.time_start), end: parseUtc(booking.time_end) }))
         .filter(({ start, end }) => isValid(start) && isValid(end) && end > now);
 
-    // One Online entry per Position: the earliest Session on it.
+    // One Online entry per ATC position: the earliest Session on it.
     const online: OnlineEntry[] = [];
     const matched = new Set<Booking>();
     const earliestFirst = (positions ? sessions ?? [] : [])
@@ -135,7 +135,7 @@ export function buildBookingBoard({ bookings, sessions, positions, now, filters 
         .filter(({ logon }) => isValid(logon))
         .sort((a, b) => a.logon.getTime() - b.logon.getTime());
     for (const { session } of earliestFirst) {
-        const position = resolvePosition(session, knownPositions);
+        const position = resolveAtcPosition(session, knownPositions);
         if (!position || online.some(e => e.callsign === position.callsign)) continue;
 
         const current = live.find(({ booking, start, end }) =>

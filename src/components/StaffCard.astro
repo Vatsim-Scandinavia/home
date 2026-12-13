@@ -1,33 +1,30 @@
 ---
 import AvailabilityDecode from "./AvailabilityDecode";
+import type { Position } from "../lib/staff";
 
 interface Props {
-    member: {
-        cid: number;
-        name: string;
-        title: string;
-        email: string;
-        country?: string;
-        avatar?: string;
-        availability?: string;
-    };
+    position: Position;
 }
 
-const { member } = Astro.props;
+const { position } = Astro.props;
+const { title, email, holder } = position;
+const name = holder?.name ?? "Vacant";
+// Vacancy is a property of the Position, shown with the same availability dot.
+const availability = holder?.availability ?? "VAC";
 ---
 
 <article class="staff-member">
   <div class="staff-avatar">
-    <img src={member.avatar || "/img/avatar.jpg"} alt="" width="92" height="92" loading="lazy" />
-    {member.availability && <span class="staff-availability"><AvailabilityDecode Availability={member.availability} variant="badge" /></span>}
+    <img src={holder?.avatar || "/img/avatar.jpg"} alt="" width="92" height="92" loading="lazy" />
+    <span class="staff-availability"><AvailabilityDecode Availability={availability} variant="badge" /></span>
   </div>
   <div class="staff-member-info">
     
-    <p class="staff-member-name">{member.name}{member.country && <img src={`/img/icons/${member.country}.svg`} alt={member.country} width="16" height="16" loading="lazy" />}</p>
-    <p class="staff-member-role">{member.title}</p>
+    <p class="staff-member-name">{name}{holder && <img src={`/img/icons/${holder.country}.svg`} alt={holder.country} width="16" height="16" loading="lazy" />}</p>
+    <p class="staff-member-role">{title}</p>
     <div class="staff-contact-row">
-      {member.cid > 0 && <p class="staff-cid">CID {member.cid}</p>}
-      {member.email && <a class="staff-email" href={`mailto:${member.email}`} aria-label={`Email ${member.name}, ${member.title}`} title={`Email ${member.name}`}>
+      {holder && <p class="staff-cid">CID {holder.cid}</p>}
+      {email && <a class="staff-email" href={`mailto:${email}`} aria-label={`Email ${name}, ${title}`} title={`Email ${name}`}>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 7 9 6 9-6" />

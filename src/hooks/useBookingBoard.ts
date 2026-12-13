@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { buildBookingBoard, type BoardFilters, type Booking, type BookingBoard, type Position, type Session } from "../lib/bookingBoard";
+import { buildBookingBoard, type BoardFilters, type Booking, type BookingBoard, type AtcPosition, type Session } from "../lib/bookingBoard";
 
 const REFRESH_INTERVAL = 60000;
 /** Well under REFRESH_INTERVAL, so a hung request fails before the next refresh starts. */
@@ -32,7 +32,7 @@ export function sourceData<T>(source: SourceState<T>): T[] | null {
 interface Sources {
     bookings: SourceState<Booking>;
     sessions: SourceState<Session>;
-    positions: Position[] | null;
+    positions: AtcPosition[] | null;
 }
 
 async function fetchList<T>(url: string, pick: (json: any) => unknown): Promise<T[] | null> {
@@ -55,12 +55,12 @@ async function fetchList<T>(url: string, pick: (json: any) => unknown): Promise<
 }
 
 const fetchBookings = () => fetchList<Booking>(BOOKINGS_URL, json => json.data);
-const fetchPositions = () => fetchList<Position>(POSITIONS_URL, json => json.data);
+const fetchPositions = () => fetchList<AtcPosition>(POSITIONS_URL, json => json.data);
 const fetchSessions = () => fetchList<Session>(VATSIM_URL, json => json.controllers);
 
 /**
  * Load the Booking board's sources and build the board.
- * Positions load once; Bookings and Sessions refresh every minute. A failed refresh keeps
+ * ATC positions load once; Bookings and Sessions refresh every minute. A failed refresh keeps
  * the last good data, until STALE_AFTER_FAILURES refreshes in a row have failed.
  */
 export default function useBookingBoard(filters: BoardFilters): { board: BookingBoard | undefined; isLoading: boolean } {
@@ -74,11 +74,11 @@ export default function useBookingBoard(filters: BoardFilters): { board: Booking
             const [bookings, sessions, positions] = await Promise.all([
                 fetchBookings(),
                 fetchSessions(),
-                // Positions rarely change: load them once, retrying on later refreshes until they have.
+                // ATC positions rarely change: load them once, retrying on later refreshes until they have.
                 positionsLoaded.current ? Promise.resolve(null) : fetchPositions(),
             ]);
             if (!isMounted) return;
-            // An empty list is no use for resolving Sessions: keep retrying until Positions arrive.
+            // An empty list is no use for resolving Sessions: keep retrying until ATC positions arrive.
             if (positions?.length) positionsLoaded.current = true;
             setSources(previous => ({
                 bookings: nextSource(previous?.bookings, bookings),

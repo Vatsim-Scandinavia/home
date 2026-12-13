@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { buildBookingBoard, type BoardInput, type Booking, type Position, type Session } from "./bookingBoard";
+import { buildBookingBoard, type BoardInput, type Booking, type AtcPosition, type Session } from "./bookingBoard";
 
-const positions: Position[] = [
+const positions: AtcPosition[] = [
     { callsign: "EKCH_TWR", frequency: "118.105" },
     { callsign: "EKCH_A_APP", frequency: "119.805" },
     { callsign: "ESSA_TWR", frequency: "118.505" },
@@ -35,7 +35,7 @@ const board = (input: Partial<BoardInput>) =>
     });
 
 describe("Sessions", () => {
-    it("resolves a Session to a Position by frequency and ICAO prefix", () => {
+    it("resolves a Session to an ATC position by frequency and ICAO prefix", () => {
         const result = board({ sessions: [session("EKCH_1_TWR", "118.105", "2026-12-13T13:00:00Z")] });
 
         expect(result.online).toEqual([
@@ -43,7 +43,7 @@ describe("Sessions", () => {
         ]);
     });
 
-    it("drops Sessions that do not resolve to a Position", () => {
+    it("drops Sessions that do not resolve to an ATC position", () => {
         const result = board({
             sessions: [
                 session("EGLL_TWR", "118.105", "2026-12-13T13:00:00Z"), // right frequency, wrong ICAO
@@ -54,7 +54,7 @@ describe("Sessions", () => {
         expect(result.online).toEqual([]);
     });
 
-    it("shows one Online entry per Position, keeping the earliest logon", () => {
+    it("shows one Online entry per ATC position, keeping the earliest logon", () => {
         const result = board({
             sessions: [
                 session("EKCH_1_TWR", "118.105", "2026-12-13T13:30:00Z"),
@@ -106,7 +106,7 @@ describe("matching Sessions to Bookings", () => {
         expect(result.days[0].entries.map(e => e.callsign)).toEqual(["EKCH_TWR"]);
     });
 
-    it("still shows an online controller whose Position is booked later today", () => {
+    it("still shows an online controller whose ATC position is booked later today", () => {
         const result = board({
             bookings: [booking("EKCH_TWR", "2026-12-13 18:00:00", "2026-12-13 20:00:00")],
             sessions: [session("EKCH_TWR", "118.105", "2026-12-13T13:00:00Z")],
@@ -225,7 +225,7 @@ describe("filters", () => {
 describe("malformed data", () => {
     it("skips entries without a callsign or frequency", () => {
         const result = board({
-            positions: [...positions, { frequency: "118.105" } as Position],
+            positions: [...positions, { frequency: "118.105" } as AtcPosition],
             bookings: [{ ...booking("X", "2026-12-13 18:00:00", "2026-12-13 20:00:00"), callsign: undefined as unknown as string }],
             sessions: [
                 { frequency: "118.105", logon_time: "2026-12-13T13:00:00Z" } as Session,
@@ -295,7 +295,7 @@ describe("empty and unavailable", () => {
         expect(result.days).toHaveLength(1);
     });
 
-    it("treats unavailable Positions as unavailable Sessions", () => {
+    it("treats unavailable ATC positions as unavailable Sessions", () => {
         const result = board({ positions: null, sessions: [session("EKCH_TWR", "118.105", "2026-12-13T13:00:00Z")] });
 
         expect(result.unavailable).toEqual(["sessions"]);

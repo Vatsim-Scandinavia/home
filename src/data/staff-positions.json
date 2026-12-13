@@ -362,10 +362,22 @@
       }
     },
     {
-      "title": "Event & Community Assistant, Norway",
-      "email": "norway@vatsim-scandinavia.org",
+      "title": "Event Assistant Norway",
+      "email": "event@vatsim-scandinavia.org",
       "fir": "NO",
       "team": "event",
+      "rank": "member",
+      "holder": {
+        "cid": 1891257,
+        "name": "Will Edwards",
+        "country": "NO",
+        "availability": "AVL"
+      }
+    },
+    {
+      "title": "Community Member, Polaris FIR",
+      "email": "norway@vatsim-scandinavia.org",
+      "fir": "NO",
       "rank": "member",
       "holder": {
         "cid": 1891257,

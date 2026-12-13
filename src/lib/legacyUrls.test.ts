@@ -13,8 +13,9 @@ describe("legacyUrl", () => {
     });
 
     it("matches old links whatever their case or trailing slashes", () => {
-        const answer = legacyUrl("/about/join");
-        expect(legacyUrl("/About/Join//")).toEqual(answer);
+        const join = moved(`${WIKI}/books/getting-started-AVr/chapter/joining-vatsim-scandinavia`);
+        expect(legacyUrl("/about/join")).toEqual(join);
+        expect(legacyUrl("/About/Join//")).toEqual(join);
         expect(legacyUrl("/ABOUT/OUR-AWARDS/")).toEqual(gone);
     });
 

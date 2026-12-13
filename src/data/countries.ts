@@ -32,7 +32,7 @@ export const countries: Country[] = [
         fir: "Copenhagen FIR",
         description:
             "Fly and control in Denmark on VATSIM. Airport briefings for Copenhagen Kastrup, Billund and Aalborg. Learn how to start ATC training.",
-        summary: "Fly and control in the Copenhagen FIR. Our controllers give ATC in all of Denmark.",
+        summary: "Fly and control in the Copenhagen FIR. Our controllers provide ATC in all of Denmark.",
         facts: [
             "Copenhagen Kastrup (EKCH) is the busiest airport in Denmark.",
             "EKCH uses CDM 24 hours a day. Before you depart, expect a target off-block time (TOBT).",
@@ -64,7 +64,7 @@ export const countries: Country[] = [
         fir: "Polaris FIR",
         description:
             "Fly and control in Norway on VATSIM. Airport briefings for Oslo, Bergen, Trondheim, Stavanger and Tromsø. Learn how to start ATC training.",
-        summary: "Fly and control in the Polaris FIR. Our controllers give ATC in all of Norway.",
+        summary: "Fly and control in the Polaris FIR. Our controllers provide ATC in all of Norway.",
         facts: [
             "Oslo Gardermoen (ENGM) is the main airport in Norway.",
             "Oslo to Trondheim is the busiest domestic route in Norway.",
@@ -93,7 +93,7 @@ export const countries: Country[] = [
         fir: "Sweden FIR",
         description:
             "Fly and control in Sweden on VATSIM. Airport briefings for Stockholm Arlanda, Göteborg, Luleå and Kiruna. Learn how to start ATC training.",
-        summary: "Fly and control in the Sweden FIR. Our controllers give ATC in all of Sweden.",
+        summary: "Fly and control in the Sweden FIR. Our controllers provide ATC in all of Sweden.",
         facts: [
             "Stockholm Arlanda (ESSA) is the largest and busiest airport in Sweden. It has three runways.",
             "Göteborg Landvetter (ESGG) is the second busiest airport in Sweden.",
@@ -121,7 +121,7 @@ export const countries: Country[] = [
         fir: "Helsinki FIR",
         description:
             "Fly and control in Finland on VATSIM. The Helsinki pilot briefing, airports in Lapland and VFR in Finland. Learn how to start ATC training.",
-        summary: "Fly and control in the Helsinki FIR. Our controllers give ATC in all of Finland.",
+        summary: "Fly and control in the Helsinki FIR. Our controllers provide ATC in all of Finland.",
         facts: [
             "Helsinki Airport (EFHK) is the busiest airport in Finland. It is the main hub for Finnair.",
             "The EFHK briefing tells you about ground movement, the A380, VFR traffic and de-icing.",

@@ -54,6 +54,34 @@ Run build
    ```
 The compiled website will be available in the dist directory.
 
+Run tests
+   ```bash
+   npm test
+   ```
+
+## Editing staff
+
+The staff page and announcement author titles come from `src/data/staff-positions.json`. Each entry is a **Position** (see `GLOSSARY.md`):
+
+```json
+{
+  "title": "Event Coordinator Denmark",
+  "email": "events-denmark@vatsim-scandinavia.org",
+  "fir": "DK",
+  "teams": ["event"],
+  "rank": "member",
+  "holder": { "cid": 1234567, "name": "Jane Doe", "country": "DK", "avatar": "/img/staff/jdoe.webp", "availability": "AVL" }
+}
+```
+
+- `fir` (optional): shows the Position in that FIR's team. One of `DK`, `NO`, `SE`, `FI`, `IS`.
+- `teams`: vACC-wide teams it also appears in: `director` (the vACC Director: exactly one Position), `board`, `tech`, `event`. Every Position needs an `fir`, a team, or both.
+- `rank`: `director`, `deputy`, `lead` or `member`. Teams are sorted by rank, then title. The Board lists vACC-wide directors first, then FIR directors.
+- `holder`: the person holding it, or `null` when vacant. `country` is their own flag; `availability` is `AVL`, `OOO` or `DEP`. Someone holding two Positions appears as two entries with the same `cid`.
+- `email` (optional) belongs to the Position, not the person.
+
+Mistakes fail `npm run build` and `npm test` with a message like `→ at positions[5].fir` (entries count from 0).
+
 ## Contributing
 Contributions are welcome! If you'd like to contribute to this project, please follow these guidelines:
 

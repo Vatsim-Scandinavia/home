@@ -34,3 +34,9 @@ _Avoid_: board member
 **FIR**:
 One of the five regions VATSCA covers: Copenhagen FIR, Polaris FIR, Sweden FIR, Helsinki FIR and Reykjavík CTA. Reykjavík CTA counts as an FIR here. Each is shown with its country's name and flag.
 _Avoid_: area, country, region
+
+## Site
+
+**Legacy URL**:
+A path from one of the vACC's previous websites, such as `/about/join/` or `/pilots/airports-charts/…`, that search engines and old links still point at. A Legacy URL is either moved (permanently redirected to where its content lives now) or gone (its content was removed on purpose, answered with 410 Gone).
+_Avoid_: old link, dead link

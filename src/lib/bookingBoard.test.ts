@@ -217,6 +217,32 @@ describe("filters", () => {
     });
 });
 
+describe("malformed data", () => {
+    it("skips Bookings with a missing or unparseable time", () => {
+        const result = board({
+            bookings: [
+                booking("EKCH_TWR", "not a time", "2026-12-13 20:00:00"),
+                booking("EKCH_TWR", null as unknown as string, "2026-12-13 20:00:00"),
+                booking("EKCH_TWR", "2026-12-13 18:00:00", undefined as unknown as string),
+                booking("ESSA_TWR", "2026-12-13 18:00:00", "2026-12-13 20:00:00"),
+            ],
+        });
+
+        expect(result.days.flatMap(d => d.entries.map(e => e.callsign))).toEqual(["ESSA_TWR"]);
+    });
+
+    it("skips Sessions with a missing or unparseable logon time", () => {
+        const result = board({
+            sessions: [
+                session("EKCH_TWR", "118.105", "garbage"),
+                session("ESSA_TWR", "118.505", null as unknown as string),
+            ],
+        });
+
+        expect(result.online).toEqual([]);
+    });
+});
+
 describe("empty and unavailable", () => {
     it("says the board is empty when nothing is online or booked", () => {
         expect(board({}).empty).toBe("none");

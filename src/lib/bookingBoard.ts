@@ -85,11 +85,17 @@ export interface BookingBoard {
 const DAYS_AHEAD = 6;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Parse a timestamp as UTC; Control Center's "YYYY-MM-DD HH:mm:ss" carries no zone but is UTC. */
-function parseUtc(timestamp: string): Date {
+/**
+ * Parse a timestamp as UTC; Control Center's "YYYY-MM-DD HH:mm:ss" carries no zone but is UTC.
+ * Anything missing or unparseable becomes an invalid Date, so callers can skip it.
+ */
+function parseUtc(timestamp: unknown): Date {
+    if (typeof timestamp !== "string") return new Date(NaN);
     const hasZone = /(Z|[+-]\d\d:?\d\d)$/i.test(timestamp);
     return new Date(hasZone ? timestamp : `${timestamp.replace(" ", "T")}Z`);
 }
+
+const isValid = (date: Date) => !Number.isNaN(date.getTime());
 
 const dayOf = (date: Date) => date.toISOString().slice(0, 10);
 
@@ -114,14 +120,16 @@ export function buildBookingBoard({ bookings, sessions, positions, now, filters 
 
     const live = (bookings ?? [])
         .map(booking => ({ booking, start: parseUtc(booking.time_start), end: parseUtc(booking.time_end) }))
-        .filter(({ end }) => end > now);
+        .filter(({ start, end }) => isValid(start) && isValid(end) && end > now);
 
     // One Online entry per Position: the earliest Session on it.
     const online: OnlineEntry[] = [];
     const matched = new Set<Booking>();
-    const earliestFirst = [...(positions ? sessions ?? [] : [])]
-        .sort((a, b) => parseUtc(a.logon_time).getTime() - parseUtc(b.logon_time).getTime());
-    for (const session of earliestFirst) {
+    const earliestFirst = (positions ? sessions ?? [] : [])
+        .map(session => ({ session, logon: parseUtc(session.logon_time) }))
+        .filter(({ logon }) => isValid(logon))
+        .sort((a, b) => a.logon.getTime() - b.logon.getTime());
+    for (const { session } of earliestFirst) {
         const position = resolvePosition(session, positions!);
         if (!position || online.some(e => e.callsign === position.callsign)) continue;
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { buildBookingBoard, type BoardFilters, type Booking, type BookingBoard, type Position, type Session } from "@/lib/bookingBoard";
+import { buildBookingBoard, type BoardFilters, type Booking, type BookingBoard, type Position, type Session } from "../lib/bookingBoard";
 
 const REFRESH_INTERVAL = 60000;
 
@@ -7,9 +7,29 @@ const BOOKINGS_URL = "https://cc.vatsim-scandinavia.org/api/bookings";
 const POSITIONS_URL = "https://cc.vatsim-scandinavia.org/api/positions";
 const VATSIM_URL = "https://data.vatsim.net/v3/vatsim-data.json";
 
+/** Consecutive failed refreshes after which a source's last good data is too old to show. */
+export const STALE_AFTER_FAILURES = 3;
+
+/** A source's last good data, and how many refreshes in a row have failed since. */
+export interface SourceState<T> {
+    data: T[] | null;
+    failures: number;
+}
+
+/** Fold one fetch result (null: failed) into a source's state. */
+export function nextSource<T>(previous: SourceState<T> | undefined, fetched: T[] | null): SourceState<T> {
+    if (fetched) return { data: fetched, failures: 0 };
+    return { data: previous?.data ?? null, failures: (previous?.failures ?? 0) + 1 };
+}
+
+/** The data to build the board from: null once the source has never loaded or has gone stale. */
+export function sourceData<T>(source: SourceState<T>): T[] | null {
+    return source.failures >= STALE_AFTER_FAILURES ? null : source.data;
+}
+
 interface Sources {
-    bookings: Booking[] | null;
-    sessions: Session[] | null;
+    bookings: SourceState<Booking>;
+    sessions: SourceState<Session>;
     positions: Position[] | null;
 }
 
@@ -30,7 +50,7 @@ const fetchSessions = () => fetchList<Session>(VATSIM_URL, json => json.controll
 /**
  * Load the Booking board's sources and build the board.
  * Positions load once; Bookings and Sessions refresh every minute. A failed refresh keeps
- * the last good data, so a source is only unavailable if it has never loaded.
+ * the last good data, until STALE_AFTER_FAILURES refreshes in a row have failed.
  */
 export default function useBookingBoard(filters: BoardFilters): { board: BookingBoard | undefined; isLoading: boolean } {
     const [sources, setSources] = useState<Sources | undefined>(undefined);
@@ -49,8 +69,8 @@ export default function useBookingBoard(filters: BoardFilters): { board: Booking
             if (!isMounted) return;
             if (positions) positionsLoaded.current = true;
             setSources(previous => ({
-                bookings: bookings ?? previous?.bookings ?? null,
-                sessions: sessions ?? previous?.sessions ?? null,
+                bookings: nextSource(previous?.bookings, bookings),
+                sessions: nextSource(previous?.sessions, sessions),
                 positions: positions ?? previous?.positions ?? null,
             }));
         };
@@ -64,6 +84,12 @@ export default function useBookingBoard(filters: BoardFilters): { board: Booking
         };
     }, []);
 
-    const board = sources && buildBookingBoard({ ...sources, now: new Date(), filters });
+    const board = sources && buildBookingBoard({
+        bookings: sourceData(sources.bookings),
+        sessions: sourceData(sources.sessions),
+        positions: sources.positions,
+        now: new Date(),
+        filters,
+    });
     return { board, isLoading: !sources };
 }

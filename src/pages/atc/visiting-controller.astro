@@ -49,7 +49,7 @@ const trainingEmail = "mailto:training-director@vatsim-scandinavia.org";
         <li>Your home vACC, and the contact data for its Director and Training Director.</li>
         <li>The one FIR that you want to visit.</li>
       </ul>
-      <p class="guide-links">{countries.map((c) => <a href={`/${c.slug}/`}>{c.fir} ({c.name}) →</a>)}</p>
+      <ul class="guide-country-list">{countries.map((c) => <li><a href={`/${c.slug}/`}>{c.name} →</a></li>)}</ul>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="training-title">

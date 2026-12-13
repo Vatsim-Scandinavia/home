@@ -69,7 +69,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
     <nav class="booking-board guide-section" aria-labelledby="other-countries-title">
       <h2 id="other-countries-title">Other countries in VATSIM Scandinavia</h2>
-      <p class="guide-links">{others.map((c) => <a href={`/${c.slug}/`}>{c.name} →</a>)}</p>
+      <ul class="guide-country-list">{others.map((c) => <li><a href={`/${c.slug}/`}>{c.name} →</a></li>)}</ul>
     </nav>
   </main>
 </Layout>

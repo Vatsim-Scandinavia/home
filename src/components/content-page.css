@@ -52,3 +52,4 @@
   .guide-section dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .guide-section dd { margin-bottom: 8px; }
 }
+.guide-section ul.guide-country-list { list-style: none; padding-left: 0; gap: 6px; }

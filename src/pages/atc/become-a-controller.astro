@@ -59,7 +59,7 @@ const trainingEmail = "mailto:training-director@vatsim-scandinavia.org";
     <section class="booking-board guide-section" aria-labelledby="country-title">
       <h2 id="country-title">Select your country</h2>
       <p>Each country trains its own controllers and has its own training programme. We recommend that you read about the airports and airspace before you select one.</p>
-      <p class="guide-links">{countries.map((c) => <a href={`/${c.slug}/`}>{c.name}: {c.fir} →</a>)}</p>
+      <ul class="guide-country-list">{countries.map((c) => <li><a href={`/${c.slug}/`}>{c.name} →</a></li>)}</ul>
       <p>All <a href={wiki.trainingPrograms} {...ext}>training programmes</a> are based on the VATSIM rating competencies.</p>
     </section>
 

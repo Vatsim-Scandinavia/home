@@ -58,6 +58,26 @@ describe("legacyUrl", () => {
         expect(legacyUrl("/uploads/monthly_2019_10/logo.png")).toEqual(gone);
     });
 
+    it("reads the old address from the query string of /index.php", () => {
+        const forum = moved("https://forum.vatsim-scandinavia.org/");
+        expect(legacyUrl("/index.php", "?/forums/topic/4277-donations-report/")).toEqual(forum);
+        expect(legacyUrl("/index.php", "?/forums/topic/4277-x/&do=findComment")).toEqual(forum);
+        expect(legacyUrl("/index.php", "?app=forums&module=forums&id=4277")).toEqual(forum);
+        expect(legacyUrl("/index.php", "?/calendar/1-community-calendar/")).toEqual(
+            moved("https://events.vatsim-scandinavia.org/"),
+        );
+    });
+
+    it("sends a bare /index.php home, and marks the old software's other queries gone", () => {
+        expect(legacyUrl("/index.php")).toEqual(moved("/"));
+        expect(legacyUrl("/index.php", "?app=core&module=system&controller=ajax")).toEqual(gone);
+        expect(legacyUrl("/index.php", "?/profile/123-someone/")).toEqual(gone);
+    });
+
+    it("ignores the query string on every other path", () => {
+        expect(legacyUrl("/about/join", "?/forums/topic/1")).toEqual(legacyUrl("/about/join"));
+    });
+
     it("leaves the current pages alone", () => {
         for (const path of ["/", "/about/contact", "/about/contact/", "/about/donations/", "/about/staff/"]) {
             expect(legacyUrl(path)).toBeNull();

@@ -12,7 +12,7 @@ export const prerender = false;
 /** 1 day, so a wrong target can be corrected without browsers holding on to it for long. */
 const REDIRECT_CACHE_CONTROL = "public, max-age=86400";
 
-const legacy = legacyUrl(Astro.url.pathname);
+const legacy = legacyUrl(Astro.url.pathname, Astro.url.search);
 
 if (!legacy) {
     return new Response(null, { status: 404 });

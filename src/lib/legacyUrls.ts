@@ -25,7 +25,6 @@ const EVENTS = "https://events.vatsim-scandinavia.org/";
 /** Moved, matched exactly (after normalising). */
 const MOVED: Record<string, string> = {
     "/home": "/",
-    "/index.php": "/",
     "/information": "/",
     "/about/about-us": "/",
     "/information/about-us": "/",
@@ -136,13 +135,37 @@ function closestSection(path: string, sections: string[]): string | undefined {
 }
 
 /**
+ * The old forum software also answered at /index.php with the real address in
+ * the query string: either the path itself (/index.php?/forums/topic/…) or
+ * named parts (/index.php?app=forums&…).
+ */
+function legacyIndexPhp(search: string): LegacyUrl {
+    if (search.startsWith("?/")) {
+        // The query is the old path; it may carry its own query after a "&".
+        return legacyUrl(search.slice(1).split("&")[0]) ?? { status: "gone" };
+    }
+    const app = new URLSearchParams(search).get("app")?.toLowerCase();
+    if (app === "forums") {
+        return { status: "moved", to: MOVED_SECTIONS["/forums"] };
+    }
+    if (app === "calendar") {
+        return { status: "moved", to: MOVED_SECTIONS["/calendar"] };
+    }
+    // Any other query reached the old software's internals, such as its AJAX calls.
+    return search ? { status: "gone" } : { status: "moved", to: "/" };
+}
+
+/**
  * What became of a Legacy URL, or null when the path is not one we know.
  * An exact entry beats a section, and a moved section beats a gone one of
- * the same length.
+ * the same length. The query string matters only for /index.php.
  */
-export function legacyUrl(pathname: string): LegacyUrl | null {
+export function legacyUrl(pathname: string, search = ""): LegacyUrl | null {
     const path = normalise(pathname);
 
+    if (path === "/index.php") {
+        return legacyIndexPhp(search);
+    }
     if (path in MOVED) {
         return { status: "moved", to: MOVED[path] };
     }

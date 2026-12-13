@@ -1,5 +1,6 @@
 ---
-const { SiteTitle } = Astro.props;
+const DEFAULT_DESCRIPTION = "Home vACC of Denmark, Finland, Iceland, Norway & Sweden on the VATSIM Network";
+const { SiteTitle, description = DEFAULT_DESCRIPTION } = Astro.props;
 import Footer from "../components/Footer.astro"
 import { Tooltips } from 'astro-tooltips';
 import Nav from "../components/Navbar.astro"
@@ -15,8 +16,8 @@ import '../../node_modules/keen-slider/keen-slider.css';
     <meta name="author" content="VATSIM Scandinavia">
     <meta name="keywords" content="VATSIM, Scandinavia, vACC, Virtual, Air, Traffic, Simulation, Network, Denmark, Finland, Iceland, Norway, Sweden">
     <meta name="theme-color" content="#1a4860">
-    <meta name="description" content="Home vACC of Denmark, Finland, Iceland, Norway & Sweden on the VATSIM Network">
-    <meta property="og:description" content="Home vACC of Denmark, Finland, Iceland, Norway & Sweden on the VATSIM Network">
+    <meta name="description" content={description}>
+    <meta property="og:description" content={description}>
     <meta property="og:url" content="https://vatsim-scandinavia.org">
     <meta property="og:title" content="Home">
     <meta property="og:type" content="website">

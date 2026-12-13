@@ -13,7 +13,7 @@ header.site-nav--overlay.is-scrolled { background: #20465d; border-bottom-color:
 .site-nav :focus-visible, .site-footer :focus-visible { outline: 2px solid #b9e5f1; outline-offset: 4px; }
 footer.site-footer { display: block; width: 100%; height: auto; margin-top: 32px; padding: 52px 28px 24px; background: #20465d; color: #edf5f9; }
 .site-footer-inner { max-width: 1300px; margin-inline: auto; }
-.site-footer-top { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px; padding-bottom: 44px; }
+.site-footer-top { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 48px; padding-bottom: 44px; }
 .site-footer-brand img { width: 180px; height: 64px; object-fit: contain; object-position: left; }
 .site-footer-brand p { margin: 18px 0 8px; color: #fff; font-size: 18px; font-weight: 500; }
 .site-footer-brand > span { display: block; max-width: 260px; color: #b9cedb; font-size: 14px; line-height: 1.7; }
@@ -28,7 +28,7 @@ footer.site-footer { display: block; width: 100%; height: auto; margin-top: 32px
 @media (max-width: 1023px) {
   header.site-nav { min-height: 72px; padding-inline: 20px; }
   .site-nav-inner { min-height: 72px; }
-  .site-footer-top { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .site-footer-top { grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .site-footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {

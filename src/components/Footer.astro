@@ -1,5 +1,6 @@
 ---
 import "./site-chrome.css";
+import { countries } from "../data/countries";
 const groups = [
   { title: 'Explore', links: [
     ['Airports & charts', 'https://wiki.vatsim-scandinavia.org/shelves/pilots'],
@@ -11,6 +12,7 @@ const groups = [
     ['Discord', 'https://discord.vatsim-scandinavia.org/'],
     ['Forum', 'https://forum.vatsim-scandinavia.org/'],
   ] },
+  { title: 'Countries', links: countries.map(c => [c.name, `/${c.slug}/`]) },
   { title: 'About us', links: [
     ['Contact us', '/about/contact'],
     ['Support us', '/about/donations'],

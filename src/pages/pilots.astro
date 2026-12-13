@@ -1,0 +1,70 @@
+---
+export const prerender = true;
+
+import Layout from "../layout/Layout.astro";
+import "../components/booking-board.css";
+import "../components/content-page.css";
+import { countries } from "../data/countries";
+import { services, wiki } from "../data/wiki";
+
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<Layout
+  SiteTitle="Fly in Scandinavia on VATSIM | VATSIM Scandinavia"
+  description="Fly with live ATC in Denmark, Finland, Iceland, Norway and Sweden on VATSIM. Airport briefings, charts, the integrated EFB, the stand map and events."
+>
+  <main class="content-page">
+    <div class="page-intro">
+      <h1>Fly in Scandinavia</h1>
+      <p>Fly with live ATC in Denmark, Finland, Iceland, Norway and Sweden. All VATSIM members can fly here.</p>
+    </div>
+
+    <section class="booking-board guide-section" aria-labelledby="countries-title">
+      <h2 id="countries-title">Where you can fly</h2>
+      <p>Our airspace has five FIRs. Each FIR has its own controllers and airport briefings.</p>
+      <dl>
+        {countries.map((c) => (
+          <>
+            <dt><a href={`/${c.slug}/`}>{c.name}</a></dt>
+            <dd>{c.fir}. Briefings for {c.airports.slice(0, 3).map((a) => `${a.name} (${a.icao})`).join(", ")} and more.</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="tools-title">
+      <h2 id="tools-title">Plan your flight</h2>
+      <dl>
+        <dt><a href={services.efb} {...ext}>Integrated EFB</a></dt><dd>Read charts and airport data. File your flight plan. Get a stand.</dd>
+        <dt><a href={wiki.pilotShelf} {...ext}>Airports and charts</a></dt><dd>Our controllers write a briefing for each airport.</dd>
+        <dt><a href={services.stands} {...ext}>Available stands</a></dt><dd>A live map of the free stands at our airports.</dd>
+        <dt><a href={services.events} {...ext}>Events</a></dt><dd>More controllers are online during events. For large events, book a slot in <a href={services.eventBooking} {...ext}>Event Booking</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="tips-title">
+      <h2 id="tips-title">Tips from our controllers</h2>
+      <h3>Listen before you call</h3>
+      <p>Listen to the frequency before you call. If the frequency is busy, wait. If your aircraft has datalink clearance (DCL) through the Hoppie network, use it.</p>
+      <h3>Prepare your flight</h3>
+      <p>Controllers can give instructions early. For example, you can get a direct routing to an approach waypoint during cruise. Have your charts ready. Brief the departure and the arrival before you need them.</p>
+      <h3>Pushback and taxi</h3>
+      <p>If you cannot push back as the controller tells you, tell the controller immediately. When you get "hold short", stop before the taxiway or runway. Do not stop on a runway entry line. This blocks the runway.</p>
+      <h3>Cross the North Atlantic</h3>
+      <p>The Reykjavik control area has radar or ADS-B coverage everywhere. You do not send position reports. Before you go, read the <a href="/iceland/">Iceland page</a>.</p>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <h3>Do I need to be a member of VATSIM Scandinavia to fly here?</h3>
+      <p>No. All VATSIM members are welcome to fly in our airspace. You only need to join VATSIM Scandinavia if you want to <a href="/atc/become-a-controller/">train as a controller</a> with us.</p>
+      <h3>Do you give pilot training?</h3>
+      <p>Not at this time. If you are new to VATSIM, read <a href={services.vatsimGettingStarted} {...ext}>VATSIM's getting started guide</a>.</p>
+      <h3>How do I see which controllers are online?</h3>
+      <p>Look at the live ATC and bookings on our <a href="/">homepage</a>.</p>
+      <h3>How do I become a controller?</h3>
+      <p>Read <a href="/atc/become-a-controller/">how to become a controller</a>.</p>
+    </section>
+  </main>
+</Layout>

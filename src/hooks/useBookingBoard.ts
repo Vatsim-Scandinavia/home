@@ -1,0 +1,69 @@
+import { useEffect, useRef, useState } from "react";
+import { buildBookingBoard, type BoardFilters, type Booking, type BookingBoard, type Position, type Session } from "@/lib/bookingBoard";
+
+const REFRESH_INTERVAL = 60000;
+
+const BOOKINGS_URL = "https://cc.vatsim-scandinavia.org/api/bookings";
+const POSITIONS_URL = "https://cc.vatsim-scandinavia.org/api/positions";
+const VATSIM_URL = "https://data.vatsim.net/v3/vatsim-data.json";
+
+interface Sources {
+    bookings: Booking[] | null;
+    sessions: Session[] | null;
+    positions: Position[] | null;
+}
+
+async function fetchList<T>(url: string, pick: (json: any) => T[]): Promise<T[] | null> {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) return null;
+        return pick(await response.json()) ?? null;
+    } catch {
+        return null;
+    }
+}
+
+const fetchBookings = () => fetchList<Booking>(BOOKINGS_URL, json => json.data);
+const fetchPositions = () => fetchList<Position>(POSITIONS_URL, json => json.data);
+const fetchSessions = () => fetchList<Session>(VATSIM_URL, json => json.controllers);
+
+/**
+ * Load the Booking board's sources and build the board.
+ * Positions load once; Bookings and Sessions refresh every minute. A failed refresh keeps
+ * the last good data, so a source is only unavailable if it has never loaded.
+ */
+export default function useBookingBoard(filters: BoardFilters): { board: BookingBoard | undefined; isLoading: boolean } {
+    const [sources, setSources] = useState<Sources | undefined>(undefined);
+    const positionsLoaded = useRef(false);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        const refresh = async () => {
+            const [bookings, sessions, positions] = await Promise.all([
+                fetchBookings(),
+                fetchSessions(),
+                // Positions rarely change: load them once, retrying on later refreshes until they have.
+                positionsLoaded.current ? Promise.resolve(null) : fetchPositions(),
+            ]);
+            if (!isMounted) return;
+            if (positions) positionsLoaded.current = true;
+            setSources(previous => ({
+                bookings: bookings ?? previous?.bookings ?? null,
+                sessions: sessions ?? previous?.sessions ?? null,
+                positions: positions ?? previous?.positions ?? null,
+            }));
+        };
+
+        refresh();
+        const interval = setInterval(refresh, REFRESH_INTERVAL);
+
+        return () => {
+            isMounted = false;
+            clearInterval(interval);
+        };
+    }, []);
+
+    const board = sources && buildBookingBoard({ ...sources, now: new Date(), filters });
+    return { board, isLoading: !sources };
+}

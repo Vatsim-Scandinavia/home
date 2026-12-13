@@ -24,24 +24,23 @@ const trainingEmail = "mailto:training-director@vatsim-scandinavia.org";
     <section class="booking-board guide-section" aria-labelledby="steps-title">
       <h2 id="steps-title">Procedure</h2>
       <ol>
-        <li><strong>Make a VATSIM account.</strong> If you are new to VATSIM, we recommend <a href={services.vatsimGettingStarted} {...ext}>VATSIM's getting started guide</a>.</li>
-        <li><strong>Join VATSIM Scandinavia.</strong> Your VATSIM account must be in the Europe, Middle East and Africa region, the Europe (except UK) division and the Scandinavia subdivision. Our <a href={wiki.joining} {...ext}>joining guide</a> shows you how to change each one.</li>
+        <li><strong>Make a VATSIM account.</strong> If you are new to VATSIM, start with <a href={services.vatsimGettingStarted} {...ext}>VATSIM's getting started guide</a>.</li>
+        <li><strong>Join VATSIM Scandinavia.</strong> Your VATSIM account must be in the Europe, Middle East and Africa region, the Europe (except UK) division and the Scandinavia subdivision. Our <a href={wiki.joining} {...ext}>joining guide</a> shows you how to change each setting. Please request only the transfer that you want, because volunteers process each request and there is a 90-day wait between two transfers.</li>
         <li><strong>Request training.</strong> Log in to <a href={services.controlCenter} {...ext}>Control Center</a> with your VATSIM account. Then select the country where you want to train and send your training request.</li>
         <li><strong>Wait in the queue.</strong> Each month, we send you an email to ask if you are still interested. Please confirm within two weeks. If we do not get a reply, your training request closes automatically.</li>
         <li><strong>Contact your mentor.</strong> When you get a mentor, please contact them within 7 days. If we do not hear from you, we close the training request so that the next student can start.</li>
         <li><strong>Train.</strong> You train with your mentor in two ways. In online sessions, you control real VATSIM traffic. In sweatbox scenarios, you control traffic in a simulated environment. Between the sessions, we expect you to study the theory.</li>
-        <li><strong>Control with a solo endorsement.</strong> Before your checkout, you can get a solo endorsement for a position. With it, you can control that position alone until the day of your checkout.</li>
-        <li><strong>Pass your checkout.</strong> After you pass, your new rating can take up to 72 hours to show on the network. Then you can control the position on your own.</li>
+        <li><strong>Control with a solo endorsement.</strong> Before your checkout, you can get a solo endorsement for a position. With it, you can control that position on your own until the day of the checkout.</li>
+        <li><strong>Pass your checkout.</strong> When you pass, you get your new rating. It can take up to 72 hours to show on the network.</li>
       </ol>
-      <p class="guide-note">Please request only the transfer that you want. Volunteers process each request, and there is a 90-day wait between two transfers.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="expect-title">
       <h2 id="expect-title">What we expect from students</h2>
       <ul>
-        <li>You can give ATC in English.</li>
+        <li>You can communicate and give ATC in English.</li>
         <li>You have only one training request at a time. This includes training requests in other vACCs.</li>
-        <li>You are active. Before a practical session for a higher rating or endorsement, you have controlled at least 5 hours in the last 30 days. This is the minimum for all of VATSIM Scandinavia, and your country can have more requirements. Read the <a href={wiki.trainingPrograms} {...ext}>training programme</a> for your country.</li>
+        <li>You are active. Before a practical session for a higher rating or endorsement, you have controlled at least 5 hours in the last 30 days. This is the minimum for all of VATSIM Scandinavia, and your country can have more requirements. Check the <a href={wiki.trainingPrograms} {...ext}>training programme</a> for your country.</li>
         <li>You are current. You know the latest procedures and have the latest software and sector files installed.</li>
         <li>You help other students. While you wait, we recommend that you fly at airports where other students train. It is also a good way to learn the phraseology.</li>
       </ul>
@@ -53,15 +52,15 @@ const trainingEmail = "mailto:training-director@vatsim-scandinavia.org";
       <dl>
         <dt>Visit</dt><dd>Keep your home vACC and also control here. See <a href="/atc/visiting-controller/">visiting controllers</a>.</dd>
         <dt>Transfer</dt><dd>Move your home vACC to Scandinavia. You apply through VATEUD, then train on our procedures. See the <a href={wiki.transfer} {...ext}>transfer policy</a>.</dd>
-        <dt>Transition</dt><dd>For real-world ATCOs and IVAO controllers. The training is shorter, but you wait in the same queue as other students. See <a href={wiki.transition} {...ext}>transition training</a>.</dd>
+        <dt>Transition</dt><dd>If you are a real-world ATCO or an IVAO controller, you can get shorter training that is adapted to your experience. You still wait in the same queue as other students. See <a href={wiki.transition} {...ext}>transition training</a>.</dd>
       </dl>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="country-title">
       <h2 id="country-title">Select your country</h2>
-      <p>Each country trains its own controllers. We recommend that you read about the airports and airspace before you select one.</p>
+      <p>Each country trains its own controllers and has its own training programme. We recommend that you read about the airports and airspace before you select one.</p>
       <p class="guide-links">{countries.map((c) => <a href={`/${c.slug}/`}>{c.name}: {c.fir} →</a>)}</p>
-      <p>Each country has a <a href={wiki.trainingPrograms} {...ext}>training programme</a>. The programmes use the VATSIM rating competencies.</p>
+      <p>All <a href={wiki.trainingPrograms} {...ext}>training programmes</a> are based on the VATSIM rating competencies.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="faq-title">

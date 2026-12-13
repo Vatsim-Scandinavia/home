@@ -16,10 +16,10 @@ const others = countries.filter((c) => c.slug !== country.slug);
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
-<Layout SiteTitle={`VATSIM ${country.name}: ATC, airports and training | VATSIM Scandinavia`} description={country.description}>
+<Layout SiteTitle={`${country.name}: ATC, airports and training | VATSIM Scandinavia`} description={country.description}>
   <main class="content-page">
     <div class="page-intro">
-      <h1>VATSIM {country.name}</h1>
+      <h1>{country.name}</h1>
       <p>{country.summary}</p>
     </div>
 
@@ -69,7 +69,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
     <nav class="booking-board guide-section" aria-labelledby="other-countries-title">
       <h2 id="other-countries-title">Other countries in VATSIM Scandinavia</h2>
-      <p class="guide-links">{others.map((c) => <a href={`/${c.slug}/`}>VATSIM {c.name} →</a>)}</p>
+      <p class="guide-links">{others.map((c) => <a href={`/${c.slug}/`}>{c.name} →</a>)}</p>
     </nav>
   </main>
 </Layout>

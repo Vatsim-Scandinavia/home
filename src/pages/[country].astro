@@ -1,0 +1,62 @@
+---
+export const prerender = true;
+
+import Layout from "../layout/Layout.astro";
+import "../components/booking-board.css";
+import "../components/content-page.css";
+import { countries, type Country } from "../data/countries";
+import { services, wiki } from "../data/wiki";
+
+export function getStaticPaths() {
+  return countries.map((country) => ({ params: { country: country.slug }, props: { country } }));
+}
+
+const { country } = Astro.props as { country: Country };
+const others = countries.filter((c) => c.slug !== country.slug);
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<Layout SiteTitle={`VATSIM ${country.name}: ATC, airports and training | VATSIM Scandinavia`} description={country.description}>
+  <main class="content-page">
+    <div class="page-intro">
+      <h1>VATSIM {country.name}</h1>
+      {country.intro.map((p) => <p>{p}</p>)}
+    </div>
+
+    <section class="booking-board guide-section" aria-labelledby="airports-title">
+      <h2 id="airports-title">Flying in {country.name}: airport briefings</h2>
+      <p>Each briefing on our wiki covers the airport's runways, stands, procedures and charts. Read it before you fly so you know what the controller will ask of you.</p>
+      <dl>
+        {country.airports.map((a) => (
+          <>
+            <dt><a href={a.href} {...ext}>{a.icao}</a></dt>
+            <dd>{a.name}{a.note && ` · ${a.note}`}</dd>
+          </>
+        ))}
+      </dl>
+      <h3>More for pilots</h3>
+      <ul>
+        {country.guides.map((g) => <li><a href={g.href} {...ext}>{g.title}</a></li>)}
+        <li>Plan your flight, read charts and get a stand with our <a href={services.efb} {...ext}>integrated EFB</a>, or check the <a href={services.stands} {...ext}>live stand map</a>.</li>
+      </ul>
+      <p class="guide-links"><a href={country.wikiBook} {...ext}>All {country.name} airports and charts ↗</a><a href="/pilots/">Flying in Scandinavia →</a></p>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="control-title">
+      <h2 id="control-title">Controlling in {country.name}</h2>
+      <p>To train as a controller in the {country.fir}, you need to be a member of VATSIM Scandinavia. Then log in to <a href={services.controlCenter} {...ext}>Control Center</a> with your VATSIM account, choose {country.name} and request training. You'll get updates on your request there and at your VATSIM email address.</p>
+      <p>Training follows the VATSIM global rating competencies, with a programme for each country{country.training ? <> (see the <a href={country.training} {...ext}>{country.name} training programme</a>)</> : null}. Mentors are volunteers, so expect a wait before training starts.</p>
+      <p class="guide-links"><a href="/atc/become-a-controller/">How to become a controller →</a><a href="/atc/visiting-controller/">Visiting from another vACC →</a></p>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="events-title">
+      <h2 id="events-title">Events in {country.name}</h2>
+      <p>We run events across Scandinavia with extra controllers online. See what's coming up on our <a href={services.events} {...ext}>events calendar</a>, and book a slot for larger events in <a href={services.eventBooking} {...ext}>Event Booking</a>.</p>
+    </section>
+
+    <nav class="booking-board guide-section" aria-labelledby="other-countries-title">
+      <h2 id="other-countries-title">Other countries in VATSIM Scandinavia</h2>
+      <p class="guide-links">{others.map((c) => <a href={`/${c.slug}/`}>VATSIM {c.name} →</a>)}</p>
+    </nav>
+  </main>
+</Layout>

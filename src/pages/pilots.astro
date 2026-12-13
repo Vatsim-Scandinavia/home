@@ -1,0 +1,70 @@
+---
+export const prerender = true;
+
+import Layout from "../layout/Layout.astro";
+import "../components/booking-board.css";
+import "../components/content-page.css";
+import { countries } from "../data/countries";
+import { services, wiki } from "../data/wiki";
+
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<Layout
+  SiteTitle="Fly in Scandinavia on VATSIM | VATSIM Scandinavia"
+  description="Fly online with live ATC in Denmark, Finland, Iceland, Norway and Sweden on VATSIM: airport briefings, charts, the integrated EFB, stand map and events."
+>
+  <main class="content-page">
+    <div class="page-intro">
+      <h1>Fly in Scandinavia</h1>
+      <p>From Copenhagen and Stockholm to Tromsø, Lapland and the North Atlantic, VATSIM Scandinavia provides online air traffic control across Denmark, Finland, Iceland, Norway and Sweden. You don't need to join us to fly here: every VATSIM member can fly in our airspace and use all our services.</p>
+    </div>
+
+    <section class="booking-board guide-section" aria-labelledby="countries-title">
+      <h2 id="countries-title">Where you can fly</h2>
+      <p>Our airspace is split into five FIRs, each with its own controllers and airport briefings:</p>
+      <dl>
+        {countries.map((c) => (
+          <>
+            <dt><a href={`/${c.slug}/`}>{c.name}</a></dt>
+            <dd>{c.fir}. Briefings for {c.airports.slice(0, 3).map((a) => `${a.name} (${a.icao})`).join(", ")} and more.</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="tools-title">
+      <h2 id="tools-title">Plan your flight</h2>
+      <ul>
+        <li><strong><a href={services.efb} {...ext}>Integrated EFB</a>:</strong> charts, airspace data and airport information, file your flight plan and get a stand assigned.</li>
+        <li><strong><a href={wiki.pilotShelf} {...ext}>Airports and charts</a>:</strong> briefings written by our controllers, with procedures and local tips for each airport.</li>
+        <li><strong><a href={services.stands} {...ext}>Available stands</a>:</strong> a live map of unoccupied stands at our airports.</li>
+        <li><strong><a href={services.events} {...ext}>Events</a>:</strong> busy evenings with extra controllers online. Book a slot for larger events in <a href={services.eventBooking} {...ext}>Event Booking</a>.</li>
+      </ul>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="tips-title">
+      <h2 id="tips-title">Tips from our controllers</h2>
+      <h3>Listen before you call</h3>
+      <p>Listen to the frequency before checking in, especially during events. If it's busy, wait: once a few aircraft depart it calms down quickly. If your aircraft supports datalink clearance (DCL) through the Hoppie network, use it.</p>
+      <h3>Be prepared</h3>
+      <p>Controllers often give instructions well in advance, such as a direct routing to an approach waypoint while you are still in cruise. Have your charts ready and brief the departure and arrival before you need them.</p>
+      <h3>Pushback and taxi</h3>
+      <p>If you can't push back as instructed, tell the controller as soon as you can. When you're told to hold short, stop before the taxiway or runway named. Never sit on a runway entry line: you block the runway for everyone else.</p>
+      <h3>Crossing the North Atlantic</h3>
+      <p>The Reykjavik control area has radar or ADS-B coverage everywhere, so you get a normal radar service and no position reports are needed. Read the <a href="/iceland/">Iceland page</a> before you go.</p>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <h3>Do I need to be a member of VATSIM Scandinavia to fly here?</h3>
+      <p>No. Membership is only needed for ATC training. Any VATSIM member can fly in our airspace.</p>
+      <h3>Is there pilot training?</h3>
+      <p>We don't offer pilot training at the moment. If you are new to VATSIM, start with <a href={services.vatsimGettingStarted} {...ext}>VATSIM's getting started guide</a>.</p>
+      <h3>How do I know which controllers are online?</h3>
+      <p>The live ATC and bookings board on our <a href="/">homepage</a> shows who is online now and who has booked a position.</p>
+      <h3>Want to be on the other side of the frequency?</h3>
+      <p>See <a href="/atc/become-a-controller/">how to become a controller</a>.</p>
+    </section>
+  </main>
+</Layout>

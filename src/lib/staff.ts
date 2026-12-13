@@ -42,6 +42,10 @@ const positionSchema = z
     })
     .refine((p) => p.fir || p.team || p.board, {
         message: "Position would not be shown anywhere: give it an fir, a team, or a board seat",
+    })
+    .refine((p) => !(p.team === "director" && p.board), {
+        message: "The vACC Director is shown apart from the Board: remove board",
+        path: ["board"],
     });
 
 const staffSchema = z

@@ -115,6 +115,10 @@ describe("staffRoster", () => {
         it("two vACC Directors", () => {
             expect(() => roster(held("Also vACC Director", { team: "director" }))).toThrow(/Exactly one/);
         });
+        it("a Board seat on the vACC Director", () => {
+            const director = { ...vaccDirector, board: true };
+            expect(() => staffRoster({ positions: [director] })).toThrow(/apart from the Board/);
+        });
         it("a Position shown nowhere", () => {
             expect(() => roster(held("Floating"))).toThrow(/not be shown anywhere/);
         });

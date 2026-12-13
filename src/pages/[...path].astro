@@ -1,0 +1,47 @@
+---
+import Layout from "../layout/Layout.astro";
+import { legacyUrl } from "../lib/legacyUrls";
+
+// Catches every path no other page matches. It has to run on demand: Astro
+// answers unmatched paths with the prerendered 404 page without running
+// middleware, so this page is the only place a Legacy URL can be handled.
+// It is a page rather than an endpoint because a 404 from a page makes Astro
+// serve the site's 404 page, while a 404 from an endpoint is sent empty.
+export const prerender = false;
+
+/** 1 day, so a wrong target can be corrected without browsers holding on to it for long. */
+const REDIRECT_CACHE_CONTROL = "public, max-age=86400";
+
+const legacy = legacyUrl(Astro.url.pathname, Astro.url.search);
+
+if (!legacy) {
+    return new Response(null, { status: 404 });
+}
+
+if (legacy.status === "moved") {
+    // Permanent, so search engines move their index to the new address.
+    // 308 keeps the method for anything that isn't a plain page load.
+    const isPageLoad = Astro.request.method === "GET" || Astro.request.method === "HEAD";
+    return new Response(null, {
+        status: isPageLoad ? 301 : 308,
+        headers: {
+            Location: new URL(legacy.to, Astro.url).toString(),
+            "Cache-Control": REDIRECT_CACHE_CONTROL,
+        },
+    });
+}
+
+// Gone: removed on purpose, so crawlers drop it sooner than a plain 404.
+Astro.response.status = 410;
+Astro.response.statusText = "Gone";
+---
+
+<Layout SiteTitle="Page removed | VATSIM Scandinavia">
+    <main class="w-full items-center mt-20 min-h-max">
+        <div class="error-container">
+            <h1 class="text-4xl md:text-6xl font-bold">Page removed</h1>
+            <p class="mt-4">This page was part of our old website and has been removed.</p>
+            <p class="mt-4"><a href="/" class="underline">Go to the homepage</a></p>
+        </div>
+    </main>
+</Layout>

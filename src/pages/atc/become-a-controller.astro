@@ -13,65 +13,68 @@ const trainingEmail = "mailto:training-director@vatsim-scandinavia.org";
 
 <Layout
   SiteTitle="How to become a VATSIM controller in Scandinavia | VATSIM Scandinavia"
-  description="How to become a virtual air traffic controller on VATSIM in Denmark, Finland, Iceland, Norway or Sweden: joining, requesting training, the queue and what to expect."
+  description="Become a VATSIM air traffic controller in Denmark, Finland, Iceland, Norway or Sweden. Learn how to join, request training and what to expect."
 >
   <main class="content-page">
     <div class="page-intro">
       <h1>Become a controller</h1>
-      <p>VATSIM Scandinavia trains new virtual air traffic controllers for Denmark, Finland, Iceland, Norway and Sweden. Training is free and run by volunteer mentors. You start at the tower or ground positions and can work your way up to approach and area control. Here's how to get from your first idea to your first session online.</p>
+      <p>We train new controllers for Denmark, Finland, Iceland, Norway and Sweden. Training is free. Volunteer mentors give it.</p>
     </div>
 
     <section class="booking-board guide-section" aria-labelledby="steps-title">
-      <h2 id="steps-title">Step by step</h2>
+      <h2 id="steps-title">Procedure</h2>
       <ol>
-        <li><strong>Create a VATSIM account.</strong> If you are new to the network, start with <a href={services.vatsimGettingStarted} {...ext}>VATSIM's getting started guide</a>.</li>
-        <li><strong>Join VATSIM Scandinavia.</strong> Your account must be assigned to the Europe, Middle East and Africa region, the Europe (except UK) division and the Scandinavia subdivision. Our <a href={wiki.joining} {...ext}>joining guide</a> walks you through each change. There is a 90-day cooldown between transfers, so only request the one you want.</li>
-        <li><strong>Request training in Control Center.</strong> Log in to <a href={services.controlCenter} {...ext}>Control Center</a> with your VATSIM account, choose the country you want to control in and submit your request.</li>
-        <li><strong>Wait in the queue, and keep your place.</strong> Once a month you'll get an email asking you to confirm you are still interested. Confirm within two weeks, or your request is closed automatically.</li>
-        <li><strong>Meet your mentor.</strong> When you are assigned a mentor or a training programme, get in touch within 7 days. Then it's practical sessions on the network, with theory to study in between.</li>
-        <li><strong>Pass your checkout.</strong> A rating upgrade can take up to 72 hours to show up on the network after you pass. After that, you can open the position on your own.</li>
+        <li><strong>Make a VATSIM account.</strong> If you are new to VATSIM, read <a href={services.vatsimGettingStarted} {...ext}>VATSIM's getting started guide</a>.</li>
+        <li><strong>Join VATSIM Scandinavia.</strong> Follow our <a href={wiki.joining} {...ext}>joining guide</a>. Set your region to Europe, Middle East and Africa. Set your division to Europe (except UK). Set your subdivision to Scandinavia.</li>
+        <li><strong>Request training.</strong> Log in to <a href={services.controlCenter} {...ext}>Control Center</a> with your VATSIM account. Select a country. Send your request.</li>
+        <li><strong>Wait in the queue.</strong> Each month, you get an email. Confirm your interest within two weeks. If you do not confirm, we close your request.</li>
+        <li><strong>Contact your mentor.</strong> When we give you a mentor, contact the mentor within 7 days. If you do not, we close your request.</li>
+        <li><strong>Train.</strong> You train online with your mentor. Study the theory between the sessions.</li>
+        <li><strong>Pass your checkout.</strong> Your new rating can take up to 72 hours to show on the network. Then you can control the position alone.</li>
       </ol>
+      <p class="guide-note">Do not request a transfer that you do not want. You must wait 90 days between two transfers.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="expect-title">
-      <h2 id="expect-title">What we expect from students</h2>
+      <h2 id="expect-title">Rules for students</h2>
       <ul>
-        <li><strong>English.</strong> You must be able to communicate and provide ATC in English.</li>
-        <li><strong>One request at a time.</strong> You can only have one training request open, including requests in other vACCs.</li>
-        <li><strong>Be active and current.</strong> Before practical sessions for a higher rating, you should have controlled at least 5 hours in the last 30 days, know the latest procedures and have the current software and sector files installed.</li>
-        <li><strong>Help each other.</strong> While you wait, fly at airports where other students are training. It's the best way to learn phraseology and see the procedures in practice.</li>
+        <li>You must be able to give ATC in English.</li>
+        <li>You can have only one training request at a time. This includes requests in other vACCs.</li>
+        <li>Before a practical session for a higher rating, control at least 5 hours in the last 30 days.</li>
+        <li>Know the latest procedures. Install the latest software and sector files.</li>
+        <li>While you wait, fly at airports where other students train. This helps you learn the phraseology.</li>
       </ul>
-      <p>The full rules are in the <a href={wiki.studentPolicy} {...ext}>Training Policy for Students</a>. Our controllers use EuroScope; installation guides and other tools are in the <a href={wiki.softwareManuals} {...ext}>software manuals</a>.</p>
+      <p>All the rules are in the <a href={wiki.studentPolicy} {...ext}>Training Policy for Students</a>. Our controllers use EuroScope. For installation guides, read the <a href={wiki.softwareManuals} {...ext}>software manuals</a>.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="routes-title">
-      <h2 id="routes-title">Already a controller?</h2>
-      <ul>
-        <li><strong>Visiting from another vACC:</strong> keep your home vACC and get permission to control here as well. See <a href="/atc/visiting-controller/">visiting controllers</a>.</li>
-        <li><strong>Transferring to Scandinavia:</strong> move your home vACC here permanently. You apply through VATEUD, then train on our local procedures. See the <a href={wiki.transfer} {...ext}>transfer policy</a>.</li>
-        <li><strong>Real-world ATCO or IVAO controller:</strong> you may qualify for transition training (called Fast-Track by VATSIM and VATEUD). It is adapted to your experience and faster, but it does not skip the queue. See <a href={wiki.transition} {...ext}>transition training</a>.</li>
-      </ul>
+      <h2 id="routes-title">If you are already a controller</h2>
+      <dl>
+        <dt>Visit</dt><dd>Keep your home vACC and also control here. Read about <a href="/atc/visiting-controller/">visiting controllers</a>.</dd>
+        <dt>Transfer</dt><dd>Move your home vACC to Scandinavia. Apply through VATEUD, then train on our procedures. Read the <a href={wiki.transfer} {...ext}>transfer policy</a>.</dd>
+        <dt>Transition</dt><dd>For real-world ATCOs and IVAO controllers. The training is shorter, but you wait in the same queue. Read about <a href={wiki.transition} {...ext}>transition training</a>.</dd>
+      </dl>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="country-title">
-      <h2 id="country-title">Choose your country</h2>
-      <p>Each country trains its own controllers. Read about the airports and airspace before you choose:</p>
+      <h2 id="country-title">Select your country</h2>
+      <p>Each country trains its own controllers. Read about the airports and airspace before you select one.</p>
       <p class="guide-links">{countries.map((c) => <a href={`/${c.slug}/`}>{c.name}: {c.fir} →</a>)}</p>
-      <p>The <a href={wiki.trainingPrograms} {...ext}>training programmes</a> are based on the VATSIM global rating competencies, with a programme for each country.</p>
+      <p>Each country has a <a href={wiki.trainingPrograms} {...ext}>training programme</a>. The programmes use the VATSIM rating competencies.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
-      <h3>How long does it take to start training?</h3>
-      <p>It depends on how many mentors are active, how many students are waiting in your country, and the time of year. The wait can be several months, so we can't give you an exact date. Please don't contact staff for estimates. Use the time to study procedures, listen to controllers, and fly.</p>
-      <h3>Someone who signed up after me got a mentor first. Why?</h3>
-      <p>Mentors aren't assigned strictly by date. Your current rating and the type of training also count, because not every mentor does every kind of training.</p>
-      <h3>I signed up but haven't heard anything. What now?</h3>
-      <p>Everything about your request is handled in Control Center and sent to the email address on your VATSIM account. Check your spam folder too, especially for the monthly confirmation email.</p>
-      <h3>Do I need to be a VATSIM Scandinavia member?</h3>
-      <p>Only for training. Anyone on VATSIM can fly in our airspace and use our services, but you must be assigned to VATSIM Scandinavia to train with us.</p>
-      <h3>Still stuck?</h3>
-      <p>Read the <a href={wiki.trainingFaq} {...ext}>training FAQ</a>. If your question isn't answered there, <a href={trainingEmail}>email the Training Department</a>.</p>
+      <h3>How long must I wait for training?</h3>
+      <p>We cannot give a date. The time changes with the number of mentors, the number of students and the season. It can be some months. Do not ask our staff for an estimate. While you wait, study the procedures, listen to controllers and fly.</p>
+      <h3>Another student requested training after me, but got a mentor first. Why?</h3>
+      <p>We do not give mentors only by date. We also look at your rating and the type of training. Not all mentors give all types of training.</p>
+      <h3>I requested training, but I did not get a reply. What do I do?</h3>
+      <p>Look in Control Center. We send all updates there and to the email of your VATSIM account. Also look in your spam folder.</p>
+      <h3>Must I be a member of VATSIM Scandinavia?</h3>
+      <p>Only for training. All VATSIM members can fly in our airspace and use our services.</p>
+      <h3>My question is not here. What do I do?</h3>
+      <p>Read the <a href={wiki.trainingFaq} {...ext}>training FAQ</a>. If you cannot find the answer, <a href={trainingEmail}>send an email to the Training Department</a>.</p>
     </section>
 
     <div class="page-callout">

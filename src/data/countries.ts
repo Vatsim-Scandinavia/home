@@ -13,8 +13,10 @@ export type Country = {
     fir: string;
     /** Meta description for the page; keep it under about 160 characters. */
     description: string;
-    /** Opening paragraphs. */
-    intro: string[];
+    /** One-line byline under the page heading. */
+    summary: string;
+    /** Short facts about the airspace, one sentence each. */
+    facts: string[];
     airports: Airport[];
     /** Further pilot guides on the wiki for this country. */
     guides: { title: string; href: string }[];
@@ -29,14 +31,17 @@ export const countries: Country[] = [
         name: "Denmark",
         fir: "Copenhagen FIR",
         description:
-            "Fly and control in Denmark on VATSIM: Copenhagen FIR, airport briefings for EKCH Kastrup, Billund and Aalborg, and how to start ATC training.",
-        intro: [
-            "Denmark is covered by the Copenhagen FIR, one of the five FIRs of VATSIM Scandinavia. Copenhagen Kastrup (EKCH) is the busiest airport and operates CDM around the clock, so departing pilots should expect a target off-block time (TOBT).",
-            "Our Danish controllers publish briefings for nine airports, from Kastrup and Billund to the AFIS fields at Odense and Sønderborg, plus advice on reading the frequency, pushback and the Copenhagen ACC sectors.",
+            "Fly and control in Denmark on VATSIM. Airport briefings for Copenhagen Kastrup, Billund and Aalborg. Learn how to start ATC training.",
+        summary: "Fly and control in the Copenhagen FIR. Our controllers give ATC in all of Denmark.",
+        facts: [
+            "Copenhagen Kastrup (EKCH) is the busiest airport in Denmark.",
+            "EKCH uses CDM 24 hours a day. Before you depart, expect a target off-block time (TOBT).",
+            "Odense (EKOD) and Sønderborg (EKSB) have AFIS. AFIS does not give clearances.",
+            "Our wiki has briefings for nine Danish airports.",
         ],
         airports: [
             { icao: "EKCH", name: "Copenhagen Kastrup", href: `${WIKI}/danish-airports-charts/page/ekch-copenhagenkastrup`, note: "CDM 24/7" },
-            { icao: "EKBI", name: "Billund", href: `${WIKI}/danish-airports-charts/page/ekbi-billund-airport`, note: "Second largest in Denmark" },
+            { icao: "EKBI", name: "Billund", href: `${WIKI}/danish-airports-charts/page/ekbi-billund-airport`, note: "Second largest" },
             { icao: "EKYT", name: "Aalborg", href: `${WIKI}/danish-airports-charts/page/ekyt-aalborg` },
             { icao: "EKAH", name: "Aarhus", href: `${WIKI}/danish-airports-charts/page/ekah-aarhus` },
             { icao: "EKRN", name: "Rønne (Bornholm)", href: `${WIKI}/danish-airports-charts/page/ekrn-ronne` },
@@ -58,10 +63,13 @@ export const countries: Country[] = [
         name: "Norway",
         fir: "Polaris FIR",
         description:
-            "Fly and control in Norway on VATSIM: Polaris FIR, briefings for Oslo Gardermoen, Bergen, Trondheim, Stavanger and Tromsø, and how to start ATC training.",
-        intro: [
-            "Norway is covered by the Polaris FIR, one of the five FIRs of VATSIM Scandinavia. Oslo Gardermoen (ENGM) is the main airport, and Oslo to Trondheim is the country's busiest domestic route.",
-            "Our Norwegian controllers publish briefings for seven airports, general recommendations for flying in Polaris FIR, an offshore helicopter guide for the North Sea, and a list of airport sceneries.",
+            "Fly and control in Norway on VATSIM. Airport briefings for Oslo, Bergen, Trondheim, Stavanger and Tromsø. Learn how to start ATC training.",
+        summary: "Fly and control in the Polaris FIR. Our controllers give ATC in all of Norway.",
+        facts: [
+            "Oslo Gardermoen (ENGM) is the main airport in Norway.",
+            "Oslo to Trondheim is the busiest domestic route in Norway.",
+            "There is much offshore helicopter traffic in the North Sea. Our wiki has an offshore guide for it.",
+            "Our wiki has briefings for seven Norwegian airports.",
         ],
         airports: [
             { icao: "ENGM", name: "Oslo Gardermoen", href: `${WIKI}/norwegian-airports-charts/page/engm-oslo-lufthavn` },
@@ -84,15 +92,19 @@ export const countries: Country[] = [
         name: "Sweden",
         fir: "Sweden FIR",
         description:
-            "Fly and control in Sweden on VATSIM: Sweden FIR, briefings for Stockholm Arlanda, Göteborg Landvetter, Luleå and Kiruna, and how to start ATC training.",
-        intro: [
-            "Sweden is covered by the Sweden FIR. Stockholm Arlanda (ESSA) is the largest and busiest airport in the country, with three runways, followed by Göteborg Landvetter (ESGG).",
-            "Our Swedish controllers publish briefings for five airports, from Arlanda in the south to Kiruna, Sweden's northernmost airport, and the military fields at Luleå Kallax and Vidsel. There are also Swedish-language introductions to VFR flying and AFIS.",
+            "Fly and control in Sweden on VATSIM. Airport briefings for Stockholm Arlanda, Göteborg, Luleå and Kiruna. Learn how to start ATC training.",
+        summary: "Fly and control in the Sweden FIR. Our controllers give ATC in all of Sweden.",
+        facts: [
+            "Stockholm Arlanda (ESSA) is the largest and busiest airport in Sweden. It has three runways.",
+            "Göteborg Landvetter (ESGG) is the second busiest airport in Sweden.",
+            "Kiruna (ESNQ) is the northernmost airport in Sweden.",
+            "Luleå Kallax (ESPA) is a civil and military airport. Vidsel (ESPE) is a military airport.",
+            "Our wiki has briefings for five Swedish airports.",
         ],
         airports: [
-            { icao: "ESSA", name: "Stockholm Arlanda", href: `${WIKI}/swedish-airports-charts/page/essa-stockholmarlanda`, note: "Largest in Sweden" },
+            { icao: "ESSA", name: "Stockholm Arlanda", href: `${WIKI}/swedish-airports-charts/page/essa-stockholmarlanda`, note: "Largest" },
             { icao: "ESGG", name: "Göteborg Landvetter", href: `${WIKI}/swedish-airports-charts/page/esgg-goteborglandvetter` },
-            { icao: "ESPA", name: "Luleå Kallax", href: `${WIKI}/swedish-airports-charts/page/espa-luleakallax`, note: "Joint civil and military" },
+            { icao: "ESPA", name: "Luleå Kallax", href: `${WIKI}/swedish-airports-charts/page/espa-luleakallax`, note: "Civil and military" },
             { icao: "ESNQ", name: "Kiruna", href: `${WIKI}/swedish-airports-charts/page/esnq-kiruna` },
             { icao: "ESPE", name: "Vidsel", href: `${WIKI}/swedish-airports-charts/page/espe-vidsel`, note: "Military" },
         ],
@@ -108,13 +120,16 @@ export const countries: Country[] = [
         name: "Finland",
         fir: "Helsinki FIR",
         description:
-            "Fly and control in Finland on VATSIM: Helsinki FIR, the EFHK pilot briefing, Lapland airports, VFR in Finland, and how to start ATC training.",
-        intro: [
-            "Finland is covered by the Helsinki FIR. Helsinki Airport (EFHK) is by far the busiest airport in the country and the main hub for Finnair. Its pilot briefing covers ground movement, A380 handling, VFR traffic and de-icing.",
-            "Beyond Helsinki, our Finnish controllers publish briefings for eight regional airports, including Rovaniemi, Kittilä and Ivalo in Lapland, plus guidance on VFR flying and the aerodromes with AFIS service.",
+            "Fly and control in Finland on VATSIM. The Helsinki pilot briefing, airports in Lapland and VFR in Finland. Learn how to start ATC training.",
+        summary: "Fly and control in the Helsinki FIR. Our controllers give ATC in all of Finland.",
+        facts: [
+            "Helsinki Airport (EFHK) is the busiest airport in Finland. It is the main hub for Finnair.",
+            "The EFHK briefing tells you about ground movement, the A380, VFR traffic and de-icing.",
+            "Rovaniemi, Kittilä and Ivalo are in Lapland, in the north of Finland.",
+            "Our wiki has briefings for nine Finnish airports.",
         ],
         airports: [
-            { icao: "EFHK", name: "Helsinki", href: `${WIKI}/finnish-airports-charts/page/efhk-pilot-briefing`, note: "Busiest in Finland" },
+            { icao: "EFHK", name: "Helsinki", href: `${WIKI}/finnish-airports-charts/page/efhk-pilot-briefing`, note: "Busiest" },
             { icao: "EFOU", name: "Oulu", href: `${WIKI}/finnish-airports-charts/page/efou-oulu` },
             { icao: "EFRO", name: "Rovaniemi", href: `${WIKI}/finnish-airports-charts/page/efro-rovaniemi` },
             { icao: "EFTU", name: "Turku", href: `${WIKI}/finnish-airports-charts/page/eftu-turku` },
@@ -136,13 +151,16 @@ export const countries: Country[] = [
         name: "Iceland",
         fir: "Reykjavik CTA (BIRD)",
         description:
-            "Fly and control over Iceland, Greenland and the Faroe Islands on VATSIM: the Reykjavik control area, Iceland Radio, Keflavík, and how to start ATC training.",
-        intro: [
-            "Our Icelandic controllers staff the Reykjavik Control Area (BIRD CTA): over 5.4 million square kilometres of airspace between North America and Europe, reaching the North Pole. Under it lie three territories: Iceland, Greenland and the Faroe Islands.",
-            "Most of the area is oceanic, but all of it has radar or ADS-B coverage, so pilots get a normal surveillance service and do not need to send position reports. The most commonly staffed position is BIRD_S1_CTR, while the North sector is handled by Iceland Radio, a unique VATSIM position that also issues IFR clearances at uncontrolled Greenlandic airports.",
+            "Fly and control over Iceland, Greenland and the Faroe Islands on VATSIM. The Reykjavik control area, Keflavík and ATC training.",
+        summary: "Fly and control in the Reykjavik control area, over Iceland, Greenland and the Faroe Islands.",
+        facts: [
+            "The Reykjavik Control Area (BIRD CTA) is more than 5.4 million square kilometres. It goes from the North Atlantic to the North Pole.",
+            "Most of the area is oceanic. But all of it has radar or ADS-B coverage. You do not send position reports.",
+            "The usual position is BIRD_S1_CTR. Iceland Radio controls the North sector.",
+            "Iceland Radio also gives IFR clearances at uncontrolled airports in Greenland.",
         ],
         airports: [
-            { icao: "BIKF", name: "Keflavík International", href: `${WIKI}/icelandic-airports-charts/page/bikf-keflavik-international-airport`, note: "Iceland's main gateway" },
+            { icao: "BIKF", name: "Keflavík International", href: `${WIKI}/icelandic-airports-charts/page/bikf-keflavik-international-airport`, note: "Main international airport" },
             { icao: "BIRK", name: "Reykjavík", href: `${WIKI}/icelandic-airports-charts/page/birk-reykjavik-airport`, note: "Domestic hub" },
             { icao: "BIAR", name: "Akureyri", href: `${WIKI}/icelandic-airports-charts/page/biar-akureyri-airport` },
             { icao: "EKVG", name: "Vágar (Faroe Islands)", href: `${WIKI}/icelandic-airports-charts/page/ekvg-vagar-airport` },

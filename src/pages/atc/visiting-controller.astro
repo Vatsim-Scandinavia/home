@@ -13,56 +13,69 @@ const trainingEmail = "mailto:training-director@vatsim-scandinavia.org";
 
 <Layout
   SiteTitle="Visiting controllers | VATSIM Scandinavia"
-  description="Control in Denmark, Finland, Iceland, Norway or Sweden as a VATSIM visiting controller: requirements, how to apply through VATEUD, and familiarisation training."
+  description="Control in Denmark, Finland, Iceland, Norway or Sweden as a VATSIM visiting controller. The requirements, how to apply through VATEUD and the training."
 >
   <main class="content-page">
     <div class="page-intro">
       <h1>Visiting controllers</h1>
-      <p>A visiting controller stays assigned to their home vACC but is allowed to provide ATC in another one. If you are a rated controller elsewhere on VATSIM, you can apply to visit one of our five FIRs. Our rules follow the global VATSIM Transfer and Visiting Controllers Policy.</p>
+      <p>Keep your home vACC and also control in one of our five FIRs.</p>
     </div>
 
     <section class="booking-board guide-section" aria-labelledby="requirements-title">
       <h2 id="requirements-title">Requirements</h2>
       <dl>
         <dt>Rating</dt><dd>S3 or higher.</dd>
-        <dt>Experience</dt><dd>At least 50 hours of ATC since passing the check for your current rating, in your home vACC.</dd>
-        <dt>Current</dt><dd>You are a current controller in your home vACC.</dd>
+        <dt>Experience</dt><dd>At least 50 hours of ATC in your home vACC after the check for your current rating.</dd>
+        <dt>Current</dt><dd>Your home vACC thinks of you as a current controller.</dd>
         <dt>Active</dt><dd>At least 5 hours of ATC in the last 6 months.</dd>
-        <dt>Good standing</dt><dd>No disciplinary issues with VATSIM in the last 12 months.</dd>
-        <dt>Other training</dt><dd>You are not waiting for, or in, training anywhere else.</dd>
+        <dt>Good standing</dt><dd>No disciplinary action on VATSIM in the last 12 months.</dd>
+        <dt>Other training</dt><dd>You do not wait for training, and you are not in training, in a different place.</dd>
       </dl>
+      <p>These rules come from the global VATSIM Transfer and Visiting Controllers Policy.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="apply-title">
       <h2 id="apply-title">How to apply</h2>
       <ol>
-        <li>Submit a visiting request to <a href={services.vateud} {...ext}>VATEUD</a>.</li>
-        <li>Once VATEUD accepts you, <a href={trainingEmail}>email our Training Director</a> with your full name, VATSIM CID, why you want to control here, how many hours a month you expect to control, your home vACC with contact details for its Director and Training Director, and the one FIR you want to visit.</li>
-        <li>We check your references with your home vACC. Once you are approved, you are registered for training in Control Center.</li>
+        <li>Send a visiting request to <a href={services.vateud} {...ext}>VATEUD</a>.</li>
+        <li>When VATEUD accepts your request, <a href={trainingEmail}>send an email to our Training Director</a>. Include the data in the list below.</li>
+        <li>We speak to your home vACC. When we approve your request, we register you for training in Control Center.</li>
       </ol>
-      <p>Choose one FIR to visit:</p>
+      <h3>Data for your email</h3>
+      <ul>
+        <li>Your full name and VATSIM CID.</li>
+        <li>Why you want to control here.</li>
+        <li>How many hours you will control each month.</li>
+        <li>Your home vACC, and the contact data for its Director and Training Director.</li>
+        <li>The one FIR that you want to visit.</li>
+      </ul>
       <p class="guide-links">{countries.map((c) => <a href={`/${c.slug}/`}>{c.fir} ({c.name}) →</a>)}</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="training-title">
-      <h2 id="training-title">Training and staying active</h2>
+      <h2 id="training-title">Training</h2>
       <ul>
-        <li>You start with familiarisation training at an unrestricted tower position. Training continues once you've shown genuine interest, for example by controlling regularly.</li>
-        <li>After at least 10 hours at unrestricted positions in the FIR you visit, you can request Tier 1 and Tier 2 endorsement training.</li>
-        <li>To stay active, control at least 5 hours in VATSIM Scandinavia in every rolling 6-month period. If you become inactive for the first time, you can request refresh training within 6 months.</li>
-        <li>Home controllers are trained first, so the wait for visiting training can be long.</li>
+        <li>You start on a tower position that has no restrictions.</li>
+        <li>Control regularly to show your interest. Then your training continues.</li>
+        <li>After 10 hours on positions with no restrictions, you can request Tier 1 and Tier 2 training.</li>
+        <li>We train our home controllers first. Thus you can wait a long time.</li>
       </ul>
-      <p>Left VATSIM Scandinavia recently? If you apply within 3 months of transferring out, you can visit the FIR you left without further training.</p>
+      <p>Did you leave VATSIM Scandinavia less than 3 months ago? Then you can visit the FIR that you left. You do not need more training.</p>
+    </section>
+
+    <section class="booking-board guide-section" aria-labelledby="active-title">
+      <h2 id="active-title">Stay active</h2>
+      <p>Control at least 5 hours in VATSIM Scandinavia in each 6-month period. If you do not, you become inactive. The first time this occurs, you can request refresh training. Request it within 6 months.</p>
     </section>
 
     <section class="booking-board guide-section" aria-labelledby="other-title">
-      <h2 id="other-title">Other situations</h2>
+      <h2 id="other-title">Other cases</h2>
       <ul>
-        <li><strong>Already a home controller here</strong> and want to control in another of our countries? See <a href={wiki.visitingHome} {...ext}>Visiting Home Controllers</a>.</li>
-        <li><strong>Want to move here for good?</strong> See the <a href={wiki.transfer} {...ext}>transfer policy</a>.</li>
-        <li><strong>New to controlling?</strong> See <a href="/atc/become-a-controller/">how to become a controller</a>.</li>
+        <li>You are a home controller here and want to control in a different country of ours: read <a href={wiki.visitingHome} {...ext}>Visiting Home Controllers</a>.</li>
+        <li>You want to move to Scandinavia permanently: read the <a href={wiki.transfer} {...ext}>transfer policy</a>.</li>
+        <li>You are not a controller yet: read <a href="/atc/become-a-controller/">how to become a controller</a>.</li>
       </ul>
-      <p>The full rules, including underperformance and removal of visiting rights, are in the <a href={wiki.visitingExternal} {...ext}>Visiting External Controllers policy</a>.</p>
+      <p>All the rules are in the <a href={wiki.visitingExternal} {...ext}>Visiting External Controllers policy</a>.</p>
     </section>
   </main>
 </Layout>

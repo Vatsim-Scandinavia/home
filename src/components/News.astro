@@ -1,10 +1,11 @@
 ---
 import { fetchAnnouncements } from '../lib/flarum';
 import staffData from '../data/staff-positions.json';
+import { staffRoster } from '../lib/staff';
 
 const posts = await fetchAnnouncements(4);
 
-const staffByCid = new Map(staffData.staff.filter(s => s.cid > 0).map(s => [s.cid, s]));
+const staff = staffRoster(staffData);
 
 const formatDate = (date: Date) => date.toLocaleDateString('en-GB', {
   day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -18,7 +19,7 @@ const category = (tags: { name: string }[]) =>
 function resolveAuthor(authorName: string) {
   const cid = authorName.match(/\((\d+)\)/)?.[1];
   const name = authorName.replace(/\s*\(\d+\)/, '');
-  return { name, title: cid ? staffByCid.get(Number(cid))?.title : undefined };
+  return { name, title: cid ? staff.titleFor(Number(cid)) : undefined };
 }
 ---
 
